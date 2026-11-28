@@ -34,6 +34,24 @@ const legalPages = [
 ] as const;
 
 for (const legalPage of legalPages) {
+  test(`${legalPage.termsPath} opens the compact mobile contents and focuses an article`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(legalPage.termsPath);
+
+    const contents = page.locator('details.legal-contents');
+    const firstLink = contents.getByRole('link').first();
+    await expect(contents).toBeVisible();
+    await expect(firstLink).toBeHidden();
+    await contents.locator('summary').press('Enter');
+    await expect(firstLink).toBeVisible();
+    const target = (await firstLink.getAttribute('href'))!;
+    await firstLink.press('Enter');
+    await expect(page.locator(target)).toBeFocused();
+  });
+
   test(`${legalPage.privacyPath} publishes the complete privacy policy`, async ({
     page,
   }) => {

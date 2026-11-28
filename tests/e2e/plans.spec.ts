@@ -121,8 +121,10 @@ for (const locale of [
     }
     await page.locator('.plan-header--plus .plan-action').click();
     await expect(page).toHaveURL(locale.plans + '#conditions-title');
+    await expect(page.locator('#conditions-title')).toBeFocused();
     await page.locator('.plan-header--free .plan-action').click();
     await expect(page).toHaveURL(locale.plans + '#availability-title');
+    await expect(page.locator('#availability-title')).toBeFocused();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

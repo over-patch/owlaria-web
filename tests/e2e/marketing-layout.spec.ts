@@ -15,6 +15,13 @@ for (const path of ['/', '/ja/']) {
       const action = page.locator('.hero-actions .primary-link');
       await expect(action).toBeInViewport({ ratio: 1 });
       const actionBox = await action.boundingBox();
+      if (viewport.width === 390) {
+        const plansAction = page.locator('.hero-actions .secondary-link');
+        await expect(plansAction).toBeInViewport({ ratio: 1 });
+        const plansBox = (await plansAction.boundingBox())!;
+        expect(Math.abs(actionBox!.y - plansBox.y)).toBeLessThanOrEqual(1);
+        expect(actionBox!.x + actionBox!.width).toBeLessThan(plansBox.x);
+      }
       const previewBox = await page
         .getByTestId('hero-product-preview')
         .boundingBox();
@@ -31,7 +38,7 @@ for (const path of ['/', '/ja/']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${path}features/`);
     await page.evaluate(() => document.fonts.ready);
-    const nav = page.locator('.feature-jump-nav ol');
+    const nav = page.locator('.feature-jump-nav').getByRole('list');
     await expect(nav.getByRole('link')).toHaveCount(6);
     expect((await nav.boundingBox())!.height).toBeLessThanOrEqual(240);
     for (const link of await nav.getByRole('link').all()) {

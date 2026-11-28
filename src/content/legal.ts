@@ -14,7 +14,6 @@ export type LegalSection = {
 
 export type LegalDocumentCopy = {
   metadata: { title: string; description: string };
-  eyebrow: string;
   title: string;
   effectiveLabel: string;
   effectiveDate: string;
@@ -82,7 +81,6 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
       description:
         'Learn how overpatch handles information in Owlaria, purchases, diagnostics, and one-way problem reports.',
     },
-    eyebrow: 'Legal / Privacy',
     title: 'Owlaria Privacy Policy',
     effectiveLabel: 'Effective date',
     effectiveDate: 'August 15, 2026',
@@ -324,7 +322,6 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
       description:
         'Owlaria、購入、診断情報、一方向の問題報告におけるoverpatchの情報取扱いを説明します。',
     },
-    eyebrow: '法的情報 / プライバシー',
     title: 'Owlaria プライバシーポリシー',
     effectiveLabel: '施行日',
     effectiveDate: '2026年8月15日',
@@ -569,7 +566,6 @@ export const termsCopy: Record<Locale, LegalDocumentCopy> = {
       description:
         'Terms governing use of Owlaria, including licensing, Read-Only behavior, backups, Owlaria Plus, and problem reports.',
     },
-    eyebrow: 'Legal / Terms',
     title: 'Owlaria Terms of Use',
     effectiveLabel: 'Effective date',
     effectiveDate: 'August 15, 2026',
@@ -795,7 +791,6 @@ export const termsCopy: Record<Locale, LegalDocumentCopy> = {
       description:
         'ライセンス、読み取り専用、バックアップ、Owlaria Plus、問題報告を含むOwlariaの利用条件です。',
     },
-    eyebrow: '法的情報 / 利用規約',
     title: 'Owlaria 利用規約',
     effectiveLabel: '施行日',
     effectiveDate: '2026年8月15日',

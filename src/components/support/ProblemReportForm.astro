@@ -35,8 +35,7 @@ const boundariesId = `problem-report-boundaries-${locale}`;
   data-validation-summary={copy.validationSummary}
 >
   <div class="problem-report-heading">
-    <p class="eyebrow">{copy.eyebrow}</p>
-    <h2 id={`problem-report-title-${locale}`}>{copy.title}</h2>
+    <h2 id={`problem-report-title-${locale}`} tabindex="-1">{copy.title}</h2>
     <p>{copy.introduction}</p>
   </div>
 
@@ -97,7 +96,7 @@ const boundariesId = `problem-report-boundaries-${locale}`;
           <textarea
             id={messageId}
             name="message"
-            rows="10"
+            rows="8"
             required
             maxlength={MAX_PROBLEM_REPORT_LENGTH}
             aria-describedby={`${messageHelpId} ${messageErrorId}`}
@@ -144,9 +143,9 @@ const boundariesId = `problem-report-boundaries-${locale}`;
       </form>
 
       <section class="problem-report-success" data-report-success hidden>
-        <p class="support-hub-label">{copy.success.referenceLabel}</p>
         <h3 tabindex="-1" data-success-heading>{copy.success.title}</h3>
         <p>{copy.success.description}</p>
+        <p class="support-hub-label">{copy.success.referenceLabel}</p>
         <div class="problem-report-reference">
           <code data-reference-number></code>
           <button type="button" data-copy-reference>

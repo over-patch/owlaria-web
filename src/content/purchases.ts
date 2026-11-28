@@ -35,7 +35,6 @@ export type PurchaseSupportCopy = {
     title: string;
     description: string;
   };
-  eyebrow: string;
   titlePhrases: string[];
   introduction: string[];
   contentsLabel: string;
@@ -81,7 +80,6 @@ export const purchaseSupportCopy: Record<Locale, PurchaseSupportCopy> = {
       description:
         'Learn about Owlaria Plus pricing, separate iOS and macOS purchases, Restore Purchases, Apple refunds, and purchase support.',
     },
-    eyebrow: 'Support / Purchases',
     titlePhrases: ['Owlaria Plus purchases,', 'restores, and refunds'],
     introduction: [
       'You can use every Owlaria feature for free with up to one library and 100 books.',
@@ -216,7 +214,6 @@ export const purchaseSupportCopy: Record<Locale, PurchaseSupportCopy> = {
       description:
         'Owlaria Plusの価格、iOS版とmacOS版の別購入、購入の復元、Appleへの返金申請、購入サポートをご案内します。',
     },
-    eyebrow: 'サポート / 購入について',
     titlePhrases: ['Owlaria Plusの', '購入・復元・返金について'],
     introduction: [
       'Owlariaは、すべての機能を1ライブラリ・100冊まで無料で利用できます。',

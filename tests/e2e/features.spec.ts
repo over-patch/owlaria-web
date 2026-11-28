@@ -9,12 +9,12 @@ for (const locale of [
     sourcesHeading: 'Connect your folders. Keep your storage clean.',
     viewerLabel: 'Comic viewer',
     navigationLabels: [
-      '01 Sources',
-      '02 Organize',
-      '03 Library',
-      '04 Viewer',
-      '05 Statistics',
-      '06 Settings',
+      'Sources',
+      'Organize',
+      'Library',
+      'Viewer',
+      'Statistics',
+      'Settings',
     ],
     temporaryViewerHeading: 'No library required. Just open and read.',
     temporaryViewerBody:
@@ -62,12 +62,12 @@ for (const locale of [
     sourcesHeading: 'フォルダを統合。元のフォルダは汚さない。',
     viewerLabel: 'コミックビューア',
     navigationLabels: [
-      '01 フォルダ',
-      '02 整理',
-      '03 ライブラリ',
-      '04 ビューア',
-      '05 統計',
-      '06 設定',
+      'フォルダ',
+      '整理',
+      'ライブラリ',
+      'ビューア',
+      '統計',
+      '設定',
     ],
     temporaryViewerHeading: 'ライブラリを作らず、そのまま読む。',
     temporaryViewerBody:
@@ -101,6 +101,56 @@ for (const locale of [
     ],
   },
 ] as const) {
+  test(`${locale.path} focuses the selected feature after keyboard navigation`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(locale.path);
+
+    const viewerLink = page
+      .locator('.feature-jump-nav')
+      .getByRole('link', { name: /Viewer|ビューア/ });
+    await viewerLink.focus();
+    await viewerLink.press('Enter');
+
+    await expect(page).toHaveURL(/#viewer$/);
+    await expect(page.locator('#viewer')).toBeFocused();
+  });
+
+  test(`${locale.path} shows each complete product screenshot on mobile`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(locale.path);
+
+    const screenshots = page.getByTestId('feature-product-preview');
+    await expect(screenshots).toHaveCount(3);
+    for (const screenshot of await screenshots.all()) {
+      await screenshot.scrollIntoViewIfNeeded();
+      const image = screenshot.getByRole('img');
+      await expect
+        .poll(() =>
+          image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      const ratios = await image.evaluate((element: HTMLImageElement) => {
+        const box = element.getBoundingClientRect();
+        return {
+          source: element.naturalWidth / element.naturalHeight,
+          rendered: box.width / box.height,
+          declaredSize: [
+            Number(element.getAttribute('width')),
+            Number(element.getAttribute('height')),
+          ],
+          sourceSize: [element.naturalWidth, element.naturalHeight],
+        };
+      });
+      expect(ratios.declaredSize).toEqual(ratios.sourceSize);
+      expect(ratios.rendered).toBeCloseTo(ratios.source, 2);
+    }
+  });
+
   test(`${locale.path} presents value-led feature stories`, async ({
     page,
   }) => {
@@ -174,7 +224,6 @@ for (const locale of [
       const style = getComputedStyle(element);
 
       return {
-        aspectRatio: style.aspectRatio,
         borderStyle: style.borderTopStyle,
         backgroundColor: style.backgroundColor,
         backgroundImage: style.backgroundImage,
@@ -182,7 +231,6 @@ for (const locale of [
       };
     });
     expect(seriesPreviewFrame).toEqual({
-      aspectRatio: '3088 / 2080',
       borderStyle: 'none',
       backgroundColor: 'rgba(0, 0, 0, 0)',
       backgroundImage: 'none',
@@ -396,10 +444,10 @@ test('feature stories remain usable without JavaScript', async ({
       name: 'Keep your folders. Organize and read your way.',
     }),
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: '04 Viewer' })).toHaveAttribute(
-    'href',
-    '#viewer',
-  );
+  const viewerLink = page.getByRole('link', { name: 'Viewer', exact: true });
+  await expect(viewerLink).toHaveAttribute('href', '#viewer');
+  await viewerLink.click();
+  await expect(page).toHaveURL(/#viewer$/);
   await context.close();
 });
 
@@ -495,7 +543,7 @@ test('Japanese feature page keeps supporting copy concise', async ({
   expect(Math.max(...sectionBodyLengths)).toBeLessThanOrEqual(45);
 
   const temporaryViewerBody = await page
-    .locator('.feature-temporary-viewer-intro header > p:last-child')
+    .locator('.feature-temporary-viewer-intro .feature-story-body')
     .textContent();
   expect(temporaryViewerBody?.length ?? 0).toBeLessThanOrEqual(45);
 });
@@ -628,7 +676,7 @@ test('feature page is responsive without overlap or horizontal overflow', async 
       }
 
       const jumpColumns = await page
-        .locator('.feature-jump-nav ol')
+        .locator('.feature-jump-nav ul')
         .evaluate(
           (navigation) =>
             getComputedStyle(navigation)
@@ -778,14 +826,6 @@ test('feature page is responsive without overlap or horizontal overflow', async 
           );
         }
       } else {
-        const previewRatios = await page
-          .getByTestId('feature-product-preview')
-          .evaluateAll((previews) =>
-            previews.map((preview) => getComputedStyle(preview).aspectRatio),
-          );
-        expect(previewRatios.slice(0, 2)).toEqual(['16 / 10', '3088 / 2080']);
-        expect(previewRatios.at(-1)).toBe('1600 / 1077');
-
         const libraryStory = page.locator('.feature-story-preview');
         const libraryHeadingBox = await libraryStory
           .locator('.feature-story-heading')

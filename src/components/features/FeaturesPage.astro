@@ -1,4 +1,5 @@
 ---
+import { ArrowDown } from '@lucide/astro';
 import { featurePageCopy } from '../../content/features';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -31,7 +32,6 @@ const featureCardIcons = {
   description={copy.metadata.description}
 >
   <header class="features-hero shell">
-    <p class="eyebrow">{copy.hero.eyebrow}</p>
     <h1 aria-label={copy.hero.heading}>
       <HeadlineLines
         desktopLines={copy.hero.desktopLines}
@@ -42,18 +42,18 @@ const featureCardIcons = {
   </header>
 
   <nav class="feature-jump-nav shell" aria-label={copy.navigationLabel}>
-    <ol>
+    <ul role="list">
       {
         copy.sections.map((section) => (
           <li>
             <a href={`#${section.id}`}>
-              <span>{section.number}</span>
               {section.label}
+              <ArrowDown aria-hidden="true" />
             </a>
           </li>
         ))
       }
-    </ol>
+    </ul>
   </nav>
 
   <div class="feature-stories shell">
@@ -61,6 +61,7 @@ const featureCardIcons = {
       copy.sections.map((section) => (
         <section
           id={section.id}
+          tabindex="-1"
           class:list={[
             'feature-story',
             `feature-story-${section.visual}`,
@@ -70,10 +71,6 @@ const featureCardIcons = {
         >
           <div class="feature-story-layout">
             <header class="feature-story-heading">
-              <p>
-                <span>{section.number}</span>
-                {section.label}
-              </p>
               <h2 id={`${section.id}-heading`} aria-label={section.heading}>
                 <HeadlineLines
                   desktopLines={section.desktopLines}
@@ -81,7 +78,10 @@ const featureCardIcons = {
                 />
               </h2>
               <p class="feature-story-body">{section.body}</p>
-              <FeaturePlatformBadges {locale} platforms={section.platforms} />
+              <div class="feature-story-meta">
+                <p>{section.label}</p>
+                <FeaturePlatformBadges {locale} platforms={section.platforms} />
+              </div>
             </header>
 
             {section.visual === 'sources' && (
@@ -141,26 +141,14 @@ const featureCardIcons = {
                 ]}
                 data-testid="feature-product-preview"
               >
-                <div class="feature-preview-stage">
-                  <img
-                    src={section.preview.image}
-                    width={
-                      section.visual === 'reader'
-                        ? 1600
-                        : section.preview.platform === 'MAC'
-                          ? 1432
-                          : 603
-                    }
-                    height={
-                      section.visual === 'reader'
-                        ? 1077
-                        : section.preview.platform === 'MAC'
-                          ? 928
-                          : 1311
-                    }
-                    alt={section.preview.title}
-                  />
-                </div>
+                <img
+                  src={section.preview.image}
+                  width={section.preview.width}
+                  height={section.preview.height}
+                  alt={section.preview.title}
+                  loading="lazy"
+                  decoding="async"
+                />
               </figure>
             )}
           </div>
@@ -193,11 +181,6 @@ const featureCardIcons = {
             >
               <div class="feature-temporary-viewer-intro">
                 <header>
-                  <p>{section.temporaryViewer.eyebrow}</p>
-                  <FeaturePlatformBadges
-                    {locale}
-                    platforms={section.temporaryViewer.platforms}
-                  />
                   <h3
                     id={`${section.id}-temporary-viewer-heading`}
                     aria-label={section.temporaryViewer.heading}
@@ -206,7 +189,16 @@ const featureCardIcons = {
                       <span>{line}</span>
                     ))}
                   </h3>
-                  <p>{section.temporaryViewer.body}</p>
+                  <p class="feature-story-body">
+                    {section.temporaryViewer.body}
+                  </p>
+                  <div class="feature-story-meta">
+                    <p>{section.temporaryViewer.eyebrow}</p>
+                    <FeaturePlatformBadges
+                      {locale}
+                      platforms={section.temporaryViewer.platforms}
+                    />
+                  </div>
                 </header>
 
                 <div
@@ -406,19 +398,13 @@ const featureCardIcons = {
       class="feature-platform-actions"
       aria-label={copy.availability.eyebrow}
     >
-      <a
-        class="feature-platform-action feature-platform-action-primary"
-        href={localePath(locale, '/plans/')}
-      >
+      <a class="primary-link" href={localePath(locale, '/plans/')}>
         {copy.availability.actions.purchases}<span aria-hidden="true">→</span>
       </a>
-      <a
-        class="feature-platform-action"
-        href={localePath(locale, '/releases/')}
-      >
+      <a class="secondary-link" href={localePath(locale, '/releases/')}>
         {copy.availability.actions.releases}<span aria-hidden="true">→</span>
       </a>
-      <a class="feature-platform-action" href={localePath(locale, '/')}>
+      <a class="secondary-link" href={localePath(locale, '/')}>
         {copy.availability.actions.overview}<span aria-hidden="true">→</span>
       </a>
     </nav>

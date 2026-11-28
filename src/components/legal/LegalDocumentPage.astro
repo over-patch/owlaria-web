@@ -1,4 +1,5 @@
 ---
+import { ChevronDown } from '@lucide/astro';
 import type { LegalDocumentCopy } from '../../content/legal';
 import type { Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -20,7 +21,6 @@ const { copy, locale, pathname } = Astro.props;
   description={copy.metadata.description}
 >
   <header class="legal-hero shell">
-    <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.title}</h1>
     <dl class="legal-dates">
       <div>
@@ -35,24 +35,38 @@ const { copy, locale, pathname } = Astro.props;
   </header>
 
   <div class="legal-layout shell">
-    <nav class="legal-contents" aria-label={copy.contentsLabel}>
-      <p>{copy.contentsLabel}</p>
-      <ol>
-        {
-          copy.sections.map((section) => (
-            <li>
-              <a href={`#${section.id}`}>{section.title}</a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
+    <details class="legal-contents" open>
+      <summary>
+        {copy.contentsLabel}<ChevronDown aria-hidden="true" />
+      </summary>
+      <nav aria-label={copy.contentsLabel}>
+        <ol role="list">
+          {
+            copy.sections.map((section) => (
+              <li>
+                <a href={`#${section.id}`}>{section.title}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </details>
+    <script is:inline>
+      if (window.matchMedia('(max-width: 48rem)').matches) {
+        document.currentScript?.previousElementSibling?.removeAttribute('open');
+      }
+    </script>
 
     <article class="legal-document">
       {
         copy.sections.map((section) => (
-          <section id={section.id} data-legal-section>
-            <h2>{section.title}</h2>
+          <section
+            id={section.id}
+            aria-labelledby={`${section.id}-heading`}
+            tabindex="-1"
+            data-legal-section
+          >
+            <h2 id={`${section.id}-heading`}>{section.title}</h2>
             {section.blocks.map((block) => (
               <LegalBlock block={block} />
             ))}
