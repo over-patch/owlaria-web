@@ -6,6 +6,7 @@ import tseslint from 'typescript-eslint';
 export default defineConfig(
   {
     ignores: [
+      '.agents/skills/impeccable/**',
       '.astro/**',
       'dist/**',
       'node_modules/**',

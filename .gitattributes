@@ -9,3 +9,6 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+
+# Preserve line endings and whitespace from the Impeccable distribution.
+.agents/skills/impeccable/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

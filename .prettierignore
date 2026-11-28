@@ -1,4 +1,6 @@
 .astro/
+# Keep the Impeccable distribution byte-for-byte upstream.
+.agents/skills/impeccable/
 .serena/
 dist/
 node_modules/
