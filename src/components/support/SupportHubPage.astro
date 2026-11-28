@@ -1,4 +1,5 @@
 ---
+import { problemReportCopy } from '../../content/problem-report';
 import { supportHubCopy } from '../../content/support';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -21,9 +22,11 @@ const purchasesPath = localePath(locale, '/support/purchases/');
   description={page.metadata.description}
 >
   <header class="support-hub-hero shell">
-    <p class="eyebrow">{page.eyebrow}</p>
     <h1>{page.title}</h1>
-    <p>{page.introduction}</p>
+    <p class="support-hub-introduction">{page.introduction}</p>
+    <a class="primary-link" href={`#problem-report-title-${locale}`}>
+      {problemReportCopy[locale].jumpLabel}<span aria-hidden="true">↓</span>
+    </a>
   </header>
 
   <section class="support-hub-resources shell" aria-labelledby="support-topics">
@@ -32,8 +35,7 @@ const purchasesPath = localePath(locale, '/support/purchases/');
     </h2>
 
     <div class="support-hub-grid">
-      <article class="support-hub-card support-hub-card--available">
-        <p class="support-hub-label">{page.purchases.label}</p>
+      <article class="support-hub-card">
         <h3>
           <a href={purchasesPath}>{page.purchases.title}</a>
         </h3>
@@ -43,12 +45,9 @@ const purchasesPath = localePath(locale, '/support/purchases/');
         </span>
       </article>
 
-      <article
-        class="support-hub-card support-hub-card--available"
-        data-support-problem-report
-      >
-        <p class="support-hub-label">{page.problemReport.label}</p>
+      <article class="support-hub-card" data-support-problem-report>
         <h3>{page.problemReport.title}</h3>
+        <p class="support-hub-label">{page.problemReport.label}</p>
         {page.problemReport.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </article>
     </div>

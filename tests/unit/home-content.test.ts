@@ -10,10 +10,12 @@ describe('homepage content', () => {
     expect(homeCopy.ja.hero.heading).toBe(
       'フォルダはそのまま。理想のコミックライブラリへ。',
     );
-    expect(homeCopy.en.hero.eyebrow).toBe(
+    expect(homeCopy.en.hero.description).toBe(
       'A comic library that does not clutter your storage',
     );
-    expect(homeCopy.ja.hero.eyebrow).toBe('保存先を汚さないコミックライブラリ');
+    expect(homeCopy.ja.hero.description).toBe(
+      '保存先を汚さないコミックライブラリ',
+    );
     expect(homeCopy.en.hero.benefits).toEqual([
       {
         title: 'Add your folders as they are',
@@ -78,7 +80,6 @@ describe('homepage content', () => {
       '原本に触れずに整理',
     ]);
     expect(homeCopy.ja.features.reader).toEqual({
-      number: '03',
       title: 'コミックに合わせて読み方を選択',
       body: '作品やその日の読み方に合わせて、表示スタイルをいつでも切り替えられます。',
       modes: [

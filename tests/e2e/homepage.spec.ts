@@ -202,17 +202,24 @@ for (const locale of [
       screenshotFrameRadii.every(({ radius }) => radius <= 12),
       `Screenshot frames use an excessive corner radius: ${JSON.stringify(screenshotFrameRadii)}`,
     ).toBe(true);
-    const appPreviewAspectRatios = await page
-      .getByTestId('app-screenshot-slot')
-      .evaluate((frame) => {
-        const image = frame.querySelector('img');
-        const frameBox = frame.getBoundingClientRect();
+    const appPreview = page.getByTestId('app-screenshot-slot');
+    await appPreview.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        appPreview
+          .locator('img')
+          .evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    const appPreviewAspectRatios = await appPreview.evaluate((frame) => {
+      const image = frame.querySelector('img');
+      const frameBox = frame.getBoundingClientRect();
 
-        return {
-          frame: frameBox.width / frameBox.height,
-          image: image!.naturalWidth / image!.naturalHeight,
-        };
-      });
+      return {
+        frame: frameBox.width / frameBox.height,
+        image: image!.naturalWidth / image!.naturalHeight,
+      };
+    });
     expect(appPreviewAspectRatios.frame).toBeCloseTo(
       appPreviewAspectRatios.image,
       2,
@@ -227,13 +234,9 @@ for (const locale of [
     expect(secondBenefitBox!.x).toBeGreaterThan(
       firstBenefitBox!.x + firstBenefitBox!.width,
     );
-    for (const card of await page.locator('.feature-grid > li').all()) {
-      const numberBox = await card.locator('.feature-number').boundingBox();
-      const titleBox = await card.locator('h3').boundingBox();
-      expect(numberBox).not.toBeNull();
-      expect(titleBox).not.toBeNull();
-      expect(titleBox!.y - (numberBox!.y + numberBox!.height)).toBeLessThan(40);
-    }
+    await expect(
+      page.locator('.feature-grid').getByRole('heading', { level: 3 }),
+    ).toHaveCount(3);
     await expect(page.locator('.reader-feature-card')).toBeVisible();
     await expect(page.locator('.reader-mode-group')).toHaveCount(3);
     await expect(page.locator('.reader-mode-icon')).toHaveCount(0);
@@ -247,17 +250,6 @@ for (const locale of [
     expect(readerModesBox).not.toBeNull();
     expect(readerModesBox!.y).toBeGreaterThan(
       readerHeaderBox!.y + readerHeaderBox!.height,
-    );
-    const readerNumberBox = await page
-      .locator('.reader-feature-card .feature-number')
-      .boundingBox();
-    const readerTitleBox = await page
-      .locator('.reader-feature-card h3')
-      .boundingBox();
-    expect(readerNumberBox).not.toBeNull();
-    expect(readerTitleBox).not.toBeNull();
-    expect(readerTitleBox!.y).toBeGreaterThan(
-      readerNumberBox!.y + readerNumberBox!.height,
     );
     const summaryCardBox = await page
       .locator('.feature-grid > li')

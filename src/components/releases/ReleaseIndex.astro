@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
 
 import { releasePageCopy } from '../../content/site';
 import { localePath, type Locale } from '../../i18n/config';
@@ -22,35 +23,29 @@ const copy = releasePageCopy[locale];
   description={copy.description}
 >
   <section class="release-hero shell">
-    <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.indexHeading}</h1>
     <p>{copy.indexBody}</p>
   </section>
 
-  <section class="release-index shell" aria-labelledby="release-index-heading">
-    <h2 id="release-index-heading" class="visually-hidden">
-      {copy.listLabel}
-    </h2>
+  <section class="release-index shell" aria-label={copy.listLabel}>
     {
       releases.length > 0 ? (
-        <ol class="release-list" aria-label={copy.listLabel}>
+        <ol class="release-list" role="list" aria-label={copy.listLabel}>
           {releases.map((release) => (
             <li>
               <article class="release-card">
-                <div>
-                  <p class="release-card-label">{copy.versionLabel}</p>
-                  <h2>
-                    <a
-                      href={localePath(
-                        locale,
-                        `/releases/${release.data.version}/`,
-                      )}
-                      aria-label={`${copy.versionLabel} ${release.data.version}`}
-                    >
-                      {release.data.version}
-                    </a>
-                  </h2>
-                </div>
+                <h2>
+                  <a
+                    href={localePath(
+                      locale,
+                      `/releases/${release.data.version}/`,
+                    )}
+                    aria-label={`${copy.versionLabel} ${release.data.version}`}
+                  >
+                    {release.data.version}
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </h2>
                 <div class="release-card-meta">
                   <time datetime={release.data.publishedAt}>
                     {formatReleaseDate(release.data.publishedAt, locale)}
@@ -67,11 +62,8 @@ const copy = releasePageCopy[locale];
         </ol>
       ) : (
         <article class="release-empty">
-          <span aria-hidden="true">01</span>
-          <div>
-            <h2>{copy.emptyHeading}</h2>
-            <p>{copy.emptyBody}</p>
-          </div>
+          <h2>{copy.emptyHeading}</h2>
+          <p>{copy.emptyBody}</p>
         </article>
       )
     }

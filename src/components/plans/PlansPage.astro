@@ -20,7 +20,6 @@ const platformCopy = homeCopy[locale].platforms;
 >
   <div class="plans-page shell">
     <header class="plans-intro">
-      <p class="eyebrow">Owlaria</p>
       <h1>{copy.title}</h1>
       <p class="plans-promise">{copy.heading}</p>
       <p class="plans-description">{copy.intro}</p>
@@ -95,25 +94,20 @@ const platformCopy = homeCopy[locale].platforms;
       </a>
     </section>
     <section class="plan-conditions" aria-labelledby="conditions-title">
-      <h2 id="conditions-title">{copy.conditionsTitle}</h2>
+      <h2 id="conditions-title" tabindex="-1">{copy.conditionsTitle}</h2>
       <div class="conditions-grid">
         {
-          copy.conditions.map((item, index) => (
+          copy.conditions.map((item) => (
             <article>
-              <span class="condition-number" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </article>
           ))
         }
       </div>
     </section>
     <section class="plans-availability" aria-labelledby="availability-title">
-      <h2 id="availability-title">{copy.availabilityTitle}</h2>
+      <h2 id="availability-title" tabindex="-1">{copy.availabilityTitle}</h2>
       <p>{copy.availabilityBody}</p>
       <div class="platform-grid">
         {
@@ -150,16 +144,16 @@ const platformCopy = homeCopy[locale].platforms;
   }
   .plans-intro {
     max-width: 48rem;
-    margin-bottom: var(--space-6);
+    margin-bottom: clamp(var(--space-5), 4vw, var(--space-6));
   }
   h1 {
     margin: 0;
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     line-height: 1.18;
     letter-spacing: -0.04em;
   }
   .plans-promise {
-    margin: var(--space-4) 0 var(--space-2);
+    margin: var(--space-3) 0 var(--space-2);
     font-size: clamp(1.15rem, 2vw, 1.5rem);
     font-weight: 700;
     text-wrap: balance;
@@ -200,7 +194,7 @@ const platformCopy = homeCopy[locale].platforms;
     color: var(--color-muted);
     text-align: left;
     font-size: var(--text-sm);
-    font-weight: 500;
+    font-weight: 650;
   }
   .comparison-label {
     grid-column: 1;
@@ -250,6 +244,7 @@ const platformCopy = homeCopy[locale].platforms;
     margin: var(--space-2) 0 var(--space-4);
     font-size: var(--text-sm);
     color: var(--color-muted);
+    line-height: 1.55;
     font-weight: 400;
   }
   .plan-action {
@@ -295,10 +290,14 @@ const platformCopy = homeCopy[locale].platforms;
     color: var(--color-muted);
     font-size: var(--text-sm);
     line-height: 1.8;
+    text-wrap: pretty;
   }
   #conditions-title,
   #availability-title {
     scroll-margin-top: var(--space-5);
+  }
+  h2:target {
+    color: var(--color-action);
   }
   h2 {
     margin: 0 0 var(--space-4);
@@ -345,13 +344,8 @@ const platformCopy = homeCopy[locale].platforms;
     border-top: 1px solid var(--color-surface-border);
     padding-top: var(--space-4);
   }
-  .condition-number {
-    color: var(--color-purple);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
   h3 {
-    margin: var(--space-3) 0 var(--space-2);
+    margin: 0 0 var(--space-2);
     font-size: 1.05rem;
     line-height: 1.65;
   }
@@ -392,9 +386,6 @@ const platformCopy = homeCopy[locale].platforms;
   @media (max-width: 48rem) {
     .plans-page {
       padding-top: var(--space-5);
-    }
-    .plans-intro {
-      margin-bottom: var(--space-5);
     }
     th,
     td {
@@ -448,7 +439,8 @@ const platformCopy = homeCopy[locale].platforms;
     tbody th {
       grid-column: 1 / -1;
       width: auto;
-      padding: var(--space-3) var(--space-3) var(--space-1);
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-navy-900);
     }
     tbody td {
       padding: var(--space-2) var(--space-3) var(--space-3);

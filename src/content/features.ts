@@ -12,9 +12,10 @@ type FeatureItem = {
 };
 
 type FeaturePreview = {
-  platform: string;
   title: string;
   image: string;
+  width: number;
+  height: number;
 };
 
 type FeatureModeGroup = {
@@ -36,7 +37,6 @@ type FeatureTemporaryViewer = {
 
 type FeatureSection = {
   id: FeatureSectionId;
-  number: string;
   label: string;
   heading: string;
   desktopLines: string[];
@@ -56,7 +56,6 @@ export type FeaturePageCopy = {
     description: string;
   };
   hero: {
-    eyebrow: string;
     heading: string;
     desktopLines: string[];
     mobileLines: string[];
@@ -108,6 +107,24 @@ export type FeaturePageCopy = {
   };
 };
 
+const featureScreenshots = {
+  organize: {
+    image: '/screenshots/owlaria-library-macos.webp',
+    width: 1600,
+    height: 1037,
+  },
+  library: {
+    image: '/screenshots/owlaria-series-macos.webp',
+    width: 1600,
+    height: 1078,
+  },
+  viewer: {
+    image: '/screenshots/owlaria-viewer-macos-controls.webp',
+    width: 1600,
+    height: 1077,
+  },
+};
+
 export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
   en: {
     metadata: {
@@ -116,7 +133,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         'Organize and read comics from NAS and local folders without modifying your source files. Explore search, series management, two-page spreads, and saved reading positions in Owlaria.',
     },
     hero: {
-      eyebrow: 'Owlaria features',
       heading: 'Keep your folders. Organize and read your way.',
       desktopLines: ['Keep your folders.', 'Organize and read your way.'],
       mobileLines: ['Keep your folders.', 'Organize and read', 'your way.'],
@@ -126,7 +142,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
     sections: [
       {
         id: 'sources',
-        number: '01',
         label: 'Sources',
         heading: 'Connect your folders. Keep your storage clean.',
         desktopLines: ['Connect your folders.', 'Keep your storage', 'clean.'],
@@ -147,7 +162,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'organize',
-        number: '02',
         label: 'Organize',
         heading: 'Find the book you want, even among thousands.',
         desktopLines: ['Find the book you want,', 'even among thousands.'],
@@ -156,9 +170,8 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         platforms: ['mac', 'iphone'],
         visual: 'preview',
         preview: {
-          platform: 'MAC',
+          ...featureScreenshots.organize,
           title: 'Library and search screen',
-          image: '/screenshots/owlaria-library-macos.webp',
         },
         items: [
           {
@@ -181,7 +194,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'library',
-        number: '03',
         label: 'Library',
         heading: 'Keep series, covers, and reading positions together.',
         desktopLines: [
@@ -198,9 +210,8 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         platforms: ['mac', 'iphone'],
         visual: 'cards',
         preview: {
-          platform: 'MAC',
+          ...featureScreenshots.library,
           title: 'Series detail screen for Bookshop Above the Clouds',
-          image: '/screenshots/owlaria-series-macos.webp',
         },
         items: [
           {
@@ -228,7 +239,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'viewer',
-        number: '04',
         label: 'Viewer',
         heading: 'Smooth loading. Read your way.',
         desktopLines: ['Smooth loading.', 'Read your way.'],
@@ -237,9 +247,8 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         platforms: ['mac', 'iphone'],
         visual: 'reader',
         preview: {
-          platform: 'MAC',
+          ...featureScreenshots.viewer,
           title: 'Viewer controls over a two-page comic spread',
-          image: '/screenshots/owlaria-viewer-macos-controls.webp',
         },
         modeGroups: [
           {
@@ -308,7 +317,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'statistics',
-        number: '05',
         label: 'Statistics',
         heading: 'See how your reading adds up.',
         desktopLines: ['See how your reading', 'adds up.'],
@@ -333,7 +341,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'settings',
-        number: '06',
         label: 'Settings',
         heading: 'Make Owlaria look and work your way.',
         desktopLines: ['Make Owlaria look', 'and work your way.'],
@@ -407,7 +414,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         'NASやローカルフォルダのコミックを、元のファイルを変更せずに整理・閲覧。検索、シリーズ管理、見開き表示、読書位置の保存など、Owlariaの機能を紹介します。',
     },
     hero: {
-      eyebrow: 'Owlariaの機能',
       heading: 'フォルダはそのまま。整理も、読み方も、思いどおりに。',
       desktopLines: [
         'フォルダはそのまま。',
@@ -425,7 +431,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
     sections: [
       {
         id: 'sources',
-        number: '01',
         label: 'フォルダ',
         heading: 'フォルダを統合。元のフォルダは汚さない。',
         desktopLines: ['フォルダを統合。', '元のフォルダは', '汚さない。'],
@@ -446,7 +451,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'organize',
-        number: '02',
         label: '整理',
         heading: '何千冊の中から、読みたい一冊へ。',
         desktopLines: ['何千冊の中から、', '読みたい一冊へ。'],
@@ -455,9 +459,8 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         platforms: ['mac', 'iphone'],
         visual: 'preview',
         preview: {
-          platform: 'MAC',
+          ...featureScreenshots.organize,
           title: 'ライブラリ・検索画面',
-          image: '/screenshots/owlaria-library-macos.webp',
         },
         items: [
           {
@@ -480,7 +483,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'library',
-        number: '03',
         label: 'ライブラリ',
         heading: 'シリーズも、表紙も、読んだ位置も。',
         desktopLines: ['シリーズも、表紙も、', '読んだ位置も。'],
@@ -489,9 +491,8 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         platforms: ['mac', 'iphone'],
         visual: 'cards',
         preview: {
-          platform: 'MAC',
+          ...featureScreenshots.library,
           title: 'Bookshop Above the Cloudsのシリーズ詳細画面',
-          image: '/screenshots/owlaria-series-macos.webp',
         },
         items: [
           {
@@ -519,7 +520,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'viewer',
-        number: '04',
         label: 'ビューア',
         heading: '読み込みも、読み方も、快適に。',
         desktopLines: ['読み込みも、', '読み方も、快適に。'],
@@ -528,9 +528,8 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         platforms: ['mac', 'iphone'],
         visual: 'reader',
         preview: {
-          platform: 'MAC',
+          ...featureScreenshots.viewer,
           title: 'コミックの見開きにビューア操作を表示した画面',
-          image: '/screenshots/owlaria-viewer-macos-controls.webp',
         },
         modeGroups: [
           {
@@ -599,7 +598,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'statistics',
-        number: '05',
         label: '統計',
         heading: '読書の積み重ねを、ひと目で。',
         desktopLines: ['読書の積み重ねを、', 'ひと目で。'],
@@ -624,7 +622,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       },
       {
         id: 'settings',
-        number: '06',
         label: '設定',
         heading: '見た目も、操作も、自分に合わせる。',
         desktopLines: ['見た目も、操作も、', '自分に合わせる。'],

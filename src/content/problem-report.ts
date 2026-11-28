@@ -5,7 +5,7 @@ import type {
 } from '../lib/problem-report';
 
 type ProblemReportCopy = {
-  eyebrow: string;
+  jumpLabel: string;
   title: string;
   introduction: string;
   oneWayNotice: string;
@@ -46,7 +46,7 @@ type ProblemReportCopy = {
 
 export const problemReportCopy: Record<Locale, ProblemReportCopy> = {
   en: {
-    eyebrow: 'Web problem report',
+    jumpLabel: 'Web problem report',
     title: 'Send a problem report',
     introduction:
       'Use this Web form if you cannot open or use Owlaria. Select a category and describe the problem.',
@@ -112,7 +112,7 @@ export const problemReportCopy: Record<Locale, ProblemReportCopy> = {
       'JavaScript is required to send this Web form. If you can use Owlaria, open Settings > Information > Report a problem; otherwise enable JavaScript and reload this page.',
   },
   ja: {
-    eyebrow: 'Web問題報告',
+    jumpLabel: 'Web問題報告',
     title: '問題を報告する',
     introduction:
       'Owlariaを起動・利用できない場合は、このWebフォームをご利用ください。カテゴリーを選び、問題の内容を入力します。',

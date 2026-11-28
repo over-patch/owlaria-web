@@ -25,7 +25,6 @@ const copy = homeCopy[locale];
 >
   <section class="home-hero shell">
     <div class="hero-copy">
-      <p class="eyebrow">{copy.hero.eyebrow}</p>
       <h1 aria-label={copy.hero.heading}>
         <span
           class="headline-lines"
@@ -42,6 +41,7 @@ const copy = homeCopy[locale];
           {copy.hero.mobileLines.map((line) => <span>{line}</span>)}
         </span>
       </h1>
+      <p class="hero-description">{copy.hero.description}</p>
       <p class="hero-platforms">
         <span class="hero-platform-item">
           <span class="hero-platform-icon" aria-hidden="true">
@@ -77,6 +77,7 @@ const copy = homeCopy[locale];
               width="1600"
               height="1037"
               alt={copy.hero.preview.desktopLabel}
+              fetchpriority="high"
             />
             <strong class="sr-only" data-testid="hero-preview-label">
               {copy.hero.preview.desktopLabel}
@@ -95,7 +96,7 @@ const copy = homeCopy[locale];
           </div>
         </div>
       </figure>
-      <ul class="hero-benefits" aria-label={copy.hero.eyebrow}>
+      <ul class="hero-benefits" aria-label={copy.hero.description}>
         {
           copy.hero.benefits.map((benefit) => (
             <li>
@@ -118,11 +119,10 @@ const copy = homeCopy[locale];
         />
       </h2>
     </div>
-    <ol class="feature-grid">
+    <ul class="feature-grid" role="list">
       {
         copy.features.items.map((feature) => (
           <li data-reveal>
-            <span class="feature-number">{feature.number}</span>
             <h3>{feature.title}</h3>
             <p>{feature.body}</p>
           </li>
@@ -130,11 +130,8 @@ const copy = homeCopy[locale];
       }
       <li class="reader-feature-card" data-reveal>
         <div class="reader-feature-header">
-          <span class="feature-number">{copy.features.reader.number}</span>
-          <div class="reader-feature-copy">
-            <h3>{copy.features.reader.title}</h3>
-            <p>{copy.features.reader.body}</p>
-          </div>
+          <h3>{copy.features.reader.title}</h3>
+          <p>{copy.features.reader.body}</p>
         </div>
         <div class="reader-mode-grid">
           {
@@ -153,7 +150,7 @@ const copy = homeCopy[locale];
           }
         </div>
       </li>
-    </ol>
+    </ul>
   </section>
 
   <section
@@ -176,6 +173,8 @@ const copy = homeCopy[locale];
         width="1600"
         height="1077"
         alt={copy.screenshotShowcase.placeholderLabel}
+        loading="lazy"
+        decoding="async"
       />
     </figure>
   </section>

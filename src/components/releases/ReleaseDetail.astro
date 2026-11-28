@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft } from '@lucide/astro';
 import { releasePageCopy } from '../../content/site';
 import { localePath, type Locale } from '../../i18n/config';
 import { formatReleaseDate, type ReleaseFrontmatter } from '../../lib/releases';
@@ -28,10 +29,9 @@ const description = copy.detailDescription
 <SiteLayout {locale} pathname={pagePath} {title} {description}>
   <article class="release-detail shell">
     <header class="release-detail-header">
-      <a class="release-back" href={localePath(locale, '/releases/')}
-        >← {copy.backToIndex}</a
-      >
-      <p class="eyebrow">{copy.eyebrow}</p>
+      <a class="release-back" href={localePath(locale, '/releases/')}>
+        <ArrowLeft aria-hidden="true" />{copy.backToIndex}
+      </a>
       <h1>Owlaria {release.version}</h1>
       <dl class="release-detail-meta">
         <div>

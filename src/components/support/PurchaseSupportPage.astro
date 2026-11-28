@@ -28,51 +28,47 @@ const externalLabel = (part: PurchaseTextPart): string | undefined =>
 >
   <header class="support-hero shell" id="page-top">
     <div class="support-hero-copy">
-      <p class="eyebrow">{page.eyebrow}</p>
       <h1>
         <SemanticPhraseText
           phrases={page.titlePhrases}
           separator={locale === 'en' ? ' ' : ''}
         />
       </h1>
-      <a class="secondary-link" href={localePath(locale, '/plans/')}
-        >{plansCopy[locale].compareAction}<span aria-hidden="true">→</span></a
-      >
       <div class="support-introduction">
         {page.introduction.map((paragraph) => <p>{paragraph}</p>)}
       </div>
+      <a class="secondary-link" href={localePath(locale, '/plans/')}
+        >{plansCopy[locale].compareAction}<span aria-hidden="true">→</span></a
+      >
     </div>
   </header>
 
   <div class="support-layout shell">
     <nav class="support-contents" aria-labelledby="purchase-contents-title">
-      <p class="support-contents-kicker">FAQ</p>
-      <h2 id="purchase-contents-title">{page.contentsLabel}</h2>
+      <h2 id="purchase-contents-title" tabindex="-1">{page.contentsLabel}</h2>
       <p>{page.contentsHint}</p>
-      <ol>
+      <ul role="list">
         {
-          page.faq.map((item, index) => (
+          page.faq.map((item) => (
             <li>
-              <a href={`#${item.id}`}>
-                <span aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {item.question}
-              </a>
+              <a href={`#${item.id}`}>{item.question}</a>
             </li>
           ))
         }
-      </ol>
+      </ul>
     </nav>
 
     <div class="support-answers">
       {
-        page.faq.map((item, index) => (
-          <article class="support-answer" id={item.id} data-purchase-faq>
-            <p class="support-answer-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </p>
-            <h2>{item.question}</h2>
+        page.faq.map((item) => (
+          <article
+            class="support-answer"
+            id={item.id}
+            aria-labelledby={`${item.id}-heading`}
+            tabindex="-1"
+            data-purchase-faq
+          >
+            <h2 id={`${item.id}-heading`}>{item.question}</h2>
             <div class="support-answer-copy">
               {item.paragraphs.map((paragraph) => (
                 <p>
@@ -100,7 +96,6 @@ const externalLabel = (part: PurchaseTextPart): string | undefined =>
       }
 
       <aside class="support-responsibility">
-        <p class="support-responsibility-label">Owlaria + Apple</p>
         <h2>{page.responsibility.title}</h2>
         {page.responsibility.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <a href="#purchase-contents-title">{page.backToTop}</a>

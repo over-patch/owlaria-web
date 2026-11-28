@@ -26,7 +26,7 @@ export type HomeCopy = {
     description: string;
   };
   hero: {
-    eyebrow: string;
+    description: string;
     heading: string;
     desktopLines: string[];
     mobileLines: string[];
@@ -64,12 +64,10 @@ export type HomeCopy = {
     desktopLines: string[];
     mobileLines: string[];
     items: Array<{
-      number: string;
       title: string;
       body: string;
     }>;
     reader: {
-      number: string;
       title: string;
       body: string;
       modes: Array<{
@@ -127,7 +125,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'Read and organize comics from NAS and local folders without modifying your source files. A comic viewer and library with two-page spreads, saved reading positions, and series management.',
     },
     hero: {
-      eyebrow: 'A comic library that does not clutter your storage',
+      description: 'A comic library that does not clutter your storage',
       heading: 'Keep your folders. Build the comic library you want.',
       desktopLines: [
         'Keep your folders.',
@@ -168,18 +166,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       mobileLines: ['Keep your', 'folders.', 'Organize and', 'read your way.'],
       items: [
         {
-          number: '01',
           title: 'Add folders as they are',
           body: 'Bring multiple SMB NAS locations and local folders into one library without moving or renaming your books.',
         },
         {
-          number: '02',
           title: 'Organize without touching files',
           body: 'Titles, tags, series, ratings, and custom covers stay inside Owlaria. Your source files and folders keep their existing structure.',
         },
       ],
       reader: {
-        number: '03',
         title: 'Read every comic your way.',
         body: 'Switch viewing styles at any time to match the comic and how you want to read.',
         modes: [
@@ -275,7 +270,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'NASやローカルフォルダのコミックを、元のファイルを変更せずに整理して読めるコミックビューア＆ライブラリ。見開き表示、読書位置の保存、シリーズ管理に対応しています。',
     },
     hero: {
-      eyebrow: '保存先を汚さないコミックライブラリ',
+      description: '保存先を汚さないコミックライブラリ',
       heading: 'フォルダはそのまま。理想のコミックライブラリへ。',
       desktopLines: [
         'フォルダはそのまま。',
@@ -324,18 +319,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
       items: [
         {
-          number: '01',
           title: 'フォルダをそのまま登録',
           body: '複数のSMB NASやローカルフォルダを、ファイルの移動や名前変更なしでひとつのライブラリにまとめられます。',
         },
         {
-          number: '02',
           title: '原本に触れずに整理',
           body: 'タイトル、タグ、シリーズ、評価、表紙などの整理情報はOwlariaの中だけに保存。元のファイルとフォルダ構成を保てます。',
         },
       ],
       reader: {
-        number: '03',
         title: 'コミックに合わせて読み方を選択',
         body: '作品やその日の読み方に合わせて、表示スタイルをいつでも切り替えられます。',
         modes: [

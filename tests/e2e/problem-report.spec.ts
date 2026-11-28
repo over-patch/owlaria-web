@@ -43,6 +43,23 @@ async function fillValidReport(page: Page) {
 }
 
 for (const locale of locales) {
+  test(`${locale.path} offers a direct keyboard shortcut to the Web form`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(locale.path);
+
+    const shortcut = page
+      .locator('.support-hub-hero')
+      .getByRole('link', { name: /Web problem report|Web問題報告/ });
+    await expect(shortcut).toBeInViewport();
+    await shortcut.press('Enter');
+    await expect(
+      page.getByRole('heading', { name: locale.title, exact: true }),
+    ).toBeFocused();
+  });
+
   test(`${locale.path} renders an accessible localized Web form`, async ({
     page,
   }) => {

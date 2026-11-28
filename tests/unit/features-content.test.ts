@@ -155,30 +155,34 @@ describe('feature page content', () => {
     expect(
       featurePageCopy.en.sections.find(({ id }) => id === 'library')?.preview,
     ).toEqual({
-      platform: 'MAC',
       title: 'Series detail screen for Bookshop Above the Clouds',
       image: '/screenshots/owlaria-series-macos.webp',
+      width: 1600,
+      height: 1078,
     });
     expect(
       featurePageCopy.ja.sections.find(({ id }) => id === 'library')?.preview,
     ).toEqual({
-      platform: 'MAC',
       title: 'Bookshop Above the Cloudsのシリーズ詳細画面',
       image: '/screenshots/owlaria-series-macos.webp',
+      width: 1600,
+      height: 1078,
     });
     expect(
       featurePageCopy.en.sections.find(({ id }) => id === 'viewer')?.preview,
     ).toEqual({
-      platform: 'MAC',
       title: 'Viewer controls over a two-page comic spread',
       image: '/screenshots/owlaria-viewer-macos-controls.webp',
+      width: 1600,
+      height: 1077,
     });
     expect(
       featurePageCopy.ja.sections.find(({ id }) => id === 'viewer')?.preview,
     ).toEqual({
-      platform: 'MAC',
       title: 'コミックの見開きにビューア操作を表示した画面',
       image: '/screenshots/owlaria-viewer-macos-controls.webp',
+      width: 1600,
+      height: 1077,
     });
   });
 

@@ -5,12 +5,10 @@ type SupportHubCopy = {
     title: string;
     description: string;
   };
-  eyebrow: string;
   title: string;
   introduction: string;
   resourcesLabel: string;
   purchases: {
-    label: string;
     title: string;
     description: string;
     action: string;
@@ -29,12 +27,10 @@ export const supportHubCopy: Record<Locale, SupportHubCopy> = {
       description:
         'Find official Owlaria guidance for purchases, restores, refunds, and reporting app problems.',
     },
-    eyebrow: 'Owlaria Support',
     title: 'How can we help?',
     introduction: 'Start with the topic closest to what you need.',
     resourcesLabel: 'Support topics',
     purchases: {
-      label: 'Available now',
       title: 'Purchases, restores, and refunds',
       description:
         'Learn about Owlaria Plus, separate iOS and macOS purchases, Restore Purchases, and Apple refunds.',
@@ -56,12 +52,10 @@ export const supportHubCopy: Record<Locale, SupportHubCopy> = {
       description:
         'Owlariaの購入・復元・返金とアプリ内の問題報告に関する公式サポート情報です。',
     },
-    eyebrow: 'Owlariaサポート',
     title: 'お困りのことは？',
     introduction: '知りたい内容に近い項目からご確認ください。',
     resourcesLabel: 'サポート項目',
     purchases: {
-      label: '公開中',
       title: '購入・復元・返金について',
       description:
         'Owlaria Plus、iOS版とmacOS版の別購入、購入の復元、Appleへの返金申請をご案内します。',

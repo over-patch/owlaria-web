@@ -172,6 +172,17 @@ test('release navigation works from the keyboard', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('the date area of a release card opens its detail', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/releases/');
+  const date = page.locator('.release-card time').first();
+  await date.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await date.boundingBox())!;
+
+  await page.mouse.click(x + width / 2, y + height / 2);
+  await expect(page).toHaveURL('/releases/1.10.0/');
+});
+
 test('release pages stay readable at a mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
