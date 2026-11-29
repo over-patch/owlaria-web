@@ -1,6 +1,7 @@
 ---
 import { ArrowDown } from '@lucide/astro';
 import { featurePageCopy } from '../../content/features';
+import { hasStoreLinks, platforms } from '../../content/home';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineLines from '../HeadlineLines.astro';
@@ -358,7 +359,11 @@ const featureCardIcons = {
     <header class="section-heading">
       <p class="eyebrow">{copy.availability.eyebrow}</p>
       <h2 id="platform-heading">
-        <PhraseText text={copy.availability.heading} />
+        <PhraseText
+          text={hasStoreLinks
+            ? copy.availability.availableHeading
+            : copy.availability.heading}
+        />
       </h2>
       <p>{copy.availability.body}</p>
     </header>
@@ -367,10 +372,10 @@ const featureCardIcons = {
         <h3>{copy.availability.currentLabel}</h3>
         <ul>
           {
-            copy.availability.currentPlatforms.map((platform) => (
+            platforms.map(({ id, storeUrl }) => (
               <li>
-                <strong>{platform}</strong>
-                <span>{copy.availability.comingSoon}</span>
+                <strong>{copy.availability.currentPlatforms[id]}</strong>
+                {!storeUrl && <span>{copy.availability.comingSoon}</span>}
               </li>
             ))
           }

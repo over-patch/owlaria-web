@@ -3,6 +3,11 @@ import sitemap from '@astrojs/sitemap';
 import { defaultLocale, locales, SITE_ORIGIN } from './src/i18n/config';
 
 const useReleaseFixtures = process.env.OWLARIA_RELEASE_NOTES_FIXTURES === '1';
+const useStoreFixture = ['available', 'pending'].includes(
+  process.env.OWLARIA_STORE_FIXTURE ?? '',
+);
+const fixtureName = useReleaseFixtures ? 'release-fixtures' : 'store-fixture';
+const useFixtures = useStoreFixture || useReleaseFixtures;
 const localeFontStylesheetPattern =
   /@fontsource-variable\/(?:inter|noto-sans-jp)\/wght\.css(?:\?|$)/;
 const fontDisplaySwapPattern = /font-display\s*:\s*swap\b/g;
@@ -55,12 +60,10 @@ export default defineConfig({
       },
     }),
   ],
-  cacheDir: useReleaseFixtures
-    ? './test-results/release-fixtures-cache'
+  cacheDir: useFixtures
+    ? `./test-results/${fixtureName}-cache`
     : './node_modules/.astro',
-  outDir: useReleaseFixtures
-    ? './test-results/release-fixtures-site'
-    : './dist',
+  outDir: useFixtures ? `./test-results/${fixtureName}-site` : './dist',
   vite: {
     plugins: [
       {

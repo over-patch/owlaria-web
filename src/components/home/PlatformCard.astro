@@ -23,12 +23,16 @@ const { platform, label, action } = Astro.props;
     <PlatformIcon platform={platform.id} />
   </span>
   <div class="platform-copy">
-    <p class="platform-detail">{label.detail}</p>
+    {
+      action.label !== label.detail && (
+        <p class="platform-detail">{label.detail}</p>
+      )
+    }
     <h3>{label.name}</h3>
   </div>
   {
     action.kind === 'link' ? (
-      <a class="platform-action" href={action.href}>
+      <a class="platform-action" href={action.href} rel="external">
         {action.label}
       </a>
     ) : (

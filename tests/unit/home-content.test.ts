@@ -175,7 +175,7 @@ describe('homepage content', () => {
     expect(platforms.map((platform) => platform.id)).toEqual(['macos', 'ios']);
     expect(
       platforms.map((platform) =>
-        platformAction(platform, 'Store', 'Coming soon'),
+        platformAction({ id: platform.id }, 'Store', 'Coming soon'),
       ),
     ).toEqual([
       { kind: 'pending', label: 'Coming soon' },
