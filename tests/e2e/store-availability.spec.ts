@@ -24,10 +24,32 @@ test('the production homepages contain no Store fixture URLs', async () => {
   }
 });
 
-for (const { prefix, pending } of [
-  { prefix: '', pending: 'Coming soon' },
-  { prefix: '/ja', pending: '近日公開' },
+for (const { prefix, pending, storefront } of [
+  { prefix: '', pending: 'Coming soon', storefront: 'us' },
+  { prefix: '/ja', pending: '近日公開', storefront: 'jp' },
 ]) {
+  test(`production ${prefix || '/'} Store links select the correct storefront and platform`, async ({
+    page,
+  }) => {
+    const appStoreUrl = `https://apps.apple.com/${storefront}/app/owlaria/id6789928563`;
+    for (const route of ['', '/plans']) {
+      const html = await readFile(`dist${prefix}${route}/index.html`, 'utf8');
+      await page.setContent(html, { waitUntil: 'domcontentloaded' });
+
+      for (const { id, label } of platforms) {
+        const link = page
+          .getByTestId(`platform-${id}`)
+          .getByRole('link', { name: label, exact: true });
+        await expect(link).toHaveAttribute(
+          'href',
+          id === 'macos' ? `${appStoreUrl}?platform=mac` : appStoreUrl,
+        );
+        await expect(link).toHaveAttribute('rel', 'external');
+      }
+      await expect(page.getByText(pending, { exact: true })).toHaveCount(0);
+    }
+  });
+
   test(`${prefix}/ keeps unconfigured Store actions as text`, async ({
     page,
   }) => {

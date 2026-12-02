@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { homeCopy, platformAction, platforms } from '../../src/content/home';
+import { homeCopy, platformAction, platformsFor } from '../../src/content/home';
 
 describe('homepage content', () => {
   it('leads with turning existing folders into a comic library', () => {
@@ -172,6 +172,7 @@ describe('homepage content', () => {
   });
 
   it('keeps unavailable Store destinations as non-link data', () => {
+    const platforms = platformsFor('en');
     expect(platforms.map((platform) => platform.id)).toEqual(['macos', 'ios']);
     expect(
       platforms.map((platform) =>

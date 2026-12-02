@@ -106,26 +106,38 @@ export type HomeCopy = {
   };
 };
 
-const productionStoreUrls: Partial<Record<PlatformId, string>> = {};
+const productionStoreUrls: Record<
+  Locale,
+  Partial<Record<PlatformId, string>>
+> = {
+  en: {
+    macos: 'https://apps.apple.com/us/app/owlaria/id6789928563?platform=mac',
+    ios: 'https://apps.apple.com/us/app/owlaria/id6789928563',
+  },
+  ja: {
+    macos: 'https://apps.apple.com/jp/app/owlaria/id6789928563?platform=mac',
+    ios: 'https://apps.apple.com/jp/app/owlaria/id6789928563',
+  },
+};
 const fixtureStoreUrls: Record<PlatformId, string> = {
   macos: 'https://store.example.invalid/macos',
   ios: 'https://store.example.invalid/ios',
 };
 
 const storeFixture = process.env.OWLARIA_STORE_FIXTURE;
-const storeUrls: Partial<Record<PlatformId, string>> =
-  storeFixture === 'available'
-    ? fixtureStoreUrls
-    : storeFixture === 'pending'
-      ? {}
-      : productionStoreUrls;
+export function platformsFor(locale: Locale): Platform[] {
+  const storeUrls: Partial<Record<PlatformId, string>> =
+    storeFixture === 'available'
+      ? fixtureStoreUrls
+      : storeFixture === 'pending'
+        ? {}
+        : productionStoreUrls[locale];
 
-export const platforms: Platform[] = [
-  { id: 'macos', storeUrl: storeUrls.macos },
-  { id: 'ios', storeUrl: storeUrls.ios },
-];
-
-export const hasStoreLinks = platforms.some((platform) => platform.storeUrl);
+  return [
+    { id: 'macos', storeUrl: storeUrls.macos },
+    { id: 'ios', storeUrl: storeUrls.ios },
+  ];
+}
 
 export const platformAction = (
   platform: Platform,

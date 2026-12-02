@@ -1,5 +1,5 @@
 ---
-import { hasStoreLinks } from '../content/home';
+import { platformsFor } from '../content/home';
 import { plansCopy } from '../content/plans';
 import { siteCopy } from '../content/site';
 import { alternateLocale, localePath, type Locale } from '../i18n/config';
@@ -11,6 +11,7 @@ interface Props {
 
 const { locale, pathname } = Astro.props;
 const copy = siteCopy[locale];
+const hasStoreLinks = platformsFor(locale).some(({ storeUrl }) => storeUrl);
 const homePath = localePath(locale, '/');
 const targetLocale = alternateLocale(locale);
 const languagePath = localePath(targetLocale, pathname);
