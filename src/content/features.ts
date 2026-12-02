@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/config';
+import type { PlatformId } from './home';
 
 export type FeatureSectionId =
   'sources' | 'organize' | 'library' | 'viewer' | 'statistics' | 'settings';
@@ -93,7 +94,8 @@ export type FeaturePageCopy = {
     heading: string;
     body: string;
     currentLabel: string;
-    currentPlatforms: string[];
+    currentPlatforms: Record<PlatformId, string>;
+    availableHeading: string;
     futureLabel: string;
     futurePlatforms: string[];
     comingSoon: string;
@@ -391,9 +393,10 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
     availability: {
       eyebrow: 'Platforms & pricing',
       heading: 'Coming to Mac and iPhone, free to try.',
+      availableHeading: 'Get started with Owlaria for free.',
       body: 'First on Mac and iPhone, with Windows and Android planned.',
       currentLabel: 'First release',
-      currentPlatforms: ['Mac', 'iPhone'],
+      currentPlatforms: { macos: 'Mac', ios: 'iPhone' },
       futureLabel: 'Planned',
       futurePlatforms: ['Windows', 'Android'],
       comingSoon: 'Coming soon',
@@ -670,9 +673,10 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
     availability: {
       eyebrow: '対応環境・料金',
       heading: 'MacとiPhoneに、無料で登場予定。',
+      availableHeading: 'Owlariaを無料ではじめよう。',
       body: 'まずはMacとiPhoneから。WindowsとAndroidも登場予定です。',
       currentLabel: '初回リリース',
-      currentPlatforms: ['Mac', 'iPhone'],
+      currentPlatforms: { macos: 'Mac', ios: 'iPhone' },
       futureLabel: '登場予定',
       futurePlatforms: ['Windows', 'Android'],
       comingSoon: '近日公開',

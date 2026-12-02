@@ -94,10 +94,10 @@ describe('feature page content', () => {
   });
 
   it('marks future platforms as planned and explains the free tier', () => {
-    expect(featurePageCopy.en.availability.currentPlatforms).toEqual([
-      'Mac',
-      'iPhone',
-    ]);
+    expect(featurePageCopy.en.availability.currentPlatforms).toEqual({
+      macos: 'Mac',
+      ios: 'iPhone',
+    });
     expect(featurePageCopy.en.availability.futurePlatforms).toEqual([
       'Windows',
       'Android',

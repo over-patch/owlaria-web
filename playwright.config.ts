@@ -33,10 +33,18 @@ export default defineConfig({
       use: { ...devices['iPhone 16'] },
     },
   ],
-  webServer: {
-    command:
-      'pnpm build && env OWLARIA_RELEASE_NOTES_FIXTURES=1 pnpm build && env OWLARIA_RELEASE_NOTES_FIXTURES=1 pnpm preview --host 127.0.0.1 --port 4322',
-    port: 4322,
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command:
+        'pnpm build && env OWLARIA_RELEASE_NOTES_FIXTURES=1 OWLARIA_STORE_FIXTURE=pending pnpm build && env OWLARIA_RELEASE_NOTES_FIXTURES=1 pnpm preview --host 127.0.0.1 --port 4322',
+      port: 4322,
+      reuseExistingServer: false,
+    },
+    {
+      command:
+        'env OWLARIA_STORE_FIXTURE=available pnpm build && env OWLARIA_STORE_FIXTURE=available pnpm preview --host 127.0.0.1 --port 4323',
+      port: 4323,
+      reuseExistingServer: false,
+    },
+  ],
 });

@@ -1,5 +1,5 @@
 ---
-import { homeCopy, platformAction, platforms } from '../../content/home';
+import { homeCopy, platformAction, platformsFor } from '../../content/home';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineLines from '../HeadlineLines.astro';
@@ -268,7 +268,7 @@ const copy = homeCopy[locale];
     </div>
     <div class="platform-grid">
       {
-        platforms.map((platform) => (
+        platformsFor(locale).map((platform) => (
           <PlatformCard
             platform={platform}
             label={copy.platforms.labels[platform.id]}
