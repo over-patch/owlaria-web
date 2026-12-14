@@ -1,39 +1,48 @@
 ---
-import type { Platform, PlatformAction } from '../../content/home';
+import { homeCopy, platformAction, type Platform } from '../../content/home';
+import type { Locale } from '../../i18n/config';
 import PlatformIcon from './PlatformIcon.astro';
 
 interface Props {
   platform: Platform;
-  label: {
-    name: string;
-    detail: string;
-  };
-  action: PlatformAction;
+  locale: Locale;
 }
 
-const { platform, label, action } = Astro.props;
+const { platform, locale } = Astro.props;
+const copy = homeCopy[locale].platforms;
+const label = copy.labels[platform.id];
+const action = platformAction(platform, label.detail, copy.comingSoon);
 
-// TODO(marketing): Once an App Store product or pre-order URL is confirmed,
-// replace the temporary device icon and pending action with Apple's official
-// localized App Store / Mac App Store badge. Use only Apple-provided artwork.
+// Unmodified black SVGs from Apple's Marketing Tools, en-us and ja-jp:
+// https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp
+// https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-mac-app-store/black/ja-jp
+// https://developer.apple.com/app-store/marketing/guidelines/
 ---
 
-<article class="platform-card" data-testid={`platform-${platform.id}`}>
+<article
+  class="platform-card"
+  data-platform={platform.id}
+  data-testid={`platform-${platform.id}`}
+>
   <span class="platform-symbol" aria-hidden="true">
     <PlatformIcon platform={platform.id} />
   </span>
   <div class="platform-copy">
-    {
-      action.label !== label.detail && (
-        <p class="platform-detail">{label.detail}</p>
-      )
-    }
+    {action.kind === 'pending' && <p class="platform-detail">{label.detail}</p>}
     <h3>{label.name}</h3>
   </div>
   {
     action.kind === 'link' ? (
-      <a class="platform-action" href={action.href} rel="external">
-        {action.label}
+      <a
+        class="platform-action"
+        href={action.href}
+        rel="external"
+        aria-label={label.download}
+      >
+        <img src={`/badges/${platform.id}-${locale}.svg`} alt="" />
+        <span>
+          {action.label} <span aria-hidden="true">↗</span>
+        </span>
       </a>
     ) : (
       <span class="platform-action platform-action--pending">

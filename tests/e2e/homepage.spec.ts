@@ -3,21 +3,9 @@ import { expect, test } from '@playwright/test';
 for (const locale of [
   {
     path: '/',
-    heading: 'Keep your folders. Build the comic library you want.',
-    desktopLines: [
-      'Keep your folders.',
-      'Build the comic library',
-      'you want.',
-    ],
-    mobileLines: [
-      'Keep your',
-      'folders.',
-      'Build the',
-      'comic library',
-      'you want.',
-    ],
-    principle: 'Organize without touching files',
-    featureHeading: 'Keep your folders. Organize and read your way.',
+    heading: 'Your folders. Your bookshelf.',
+    lines: ['Your folders.', 'Your bookshelf.'],
+    featureHeading: 'One shelf for every series.',
     capabilityHeading: 'More than a folder browser.',
     screenshotHeading: 'When you read, nothing gets in the way.',
     compatibilityHeading: 'Open the files you already have.',
@@ -27,28 +15,24 @@ for (const locale of [
     ],
     featureAction: 'Explore every feature',
     featureHref: '/features/',
-    platformHeading: 'Owlaria for Mac. Owlaria for iPhone.',
+    platformHeading: 'Supported devices',
     heroFreeNote: 'Free: 1 library · 100 books',
     heroPreviewLabels: ['Mac library screenshot', 'iPhone library screenshot'],
-    freeNote: 'Use every feature free with one library and up to 100 books.',
-    purchaseNote:
-      'Owlaria Plus removes the library and book limits with a one-time purchase for each operating system. Check the App Store price shown in the app.',
+    freeNote: 'Free for 1 library and up to 100 books',
+    purchaseNote: [
+      'Owlaria Plus is a one-time purchase per operating system.',
+      'It removes the library and book limits.',
+      'Check the App Store price shown in the app.',
+    ],
     platformNames: ['Owlaria for Mac', 'Owlaria for iPhone'],
     futureLabel: 'Also planned',
     comingSoon: 'Coming soon',
   },
   {
     path: '/ja/',
-    heading: 'フォルダはそのまま。理想のコミックライブラリへ。',
-    desktopLines: ['フォルダはそのまま。', '理想のコミック', 'ライブラリへ。'],
-    mobileLines: [
-      'フォルダは',
-      'そのまま。',
-      '理想のコミック',
-      'ライブラリへ。',
-    ],
-    principle: '原本に触れずに整理',
-    featureHeading: 'フォルダはそのまま。整理も、読み方も、思いどおりに。',
+    heading: 'フォルダのまま、自分の本棚へ。',
+    lines: ['フォルダのまま、', '自分の本棚へ。'],
+    featureHeading: '別々の場所にある巻も、ひとつのシリーズに。',
     capabilityHeading: 'フォルダを超えて、見つかる本棚へ。',
     screenshotHeading: '読むときは、作品だけに集中。',
     compatibilityHeading: 'いつものファイルを、そのまま開ける。',
@@ -58,12 +42,15 @@ for (const locale of [
     ],
     featureAction: 'すべての機能を見る',
     featureHref: '/ja/features/',
-    platformHeading: 'Macにも、iPhoneにも。Owlariaを。',
+    platformHeading: '対応端末',
     heroFreeNote: '無料：1ライブラリ・100冊まで',
     heroPreviewLabels: ['Mac版ライブラリ画面', 'iPhone版ライブラリ画面'],
-    freeNote: 'すべての機能を1ライブラリ・100冊まで無料で利用できます。',
-    purchaseNote:
-      'Owlaria Plusは、ライブラリ数と冊数の上限を解除するOSごとの買い切りです。価格はアプリ内のApp Store表示をご確認ください。',
+    freeNote: '1ライブラリ・100冊まで無料',
+    purchaseNote: [
+      'Owlaria PlusはOSごとの買い切りです。',
+      'ライブラリ数と冊数の上限を解除できます。',
+      '価格はアプリ内のApp Store表示をご確認ください。',
+    ],
     platformNames: ['Owlaria for Mac', 'Owlaria for iPhone'],
     futureLabel: '今後登場予定',
     comingSoon: '近日公開',
@@ -75,18 +62,15 @@ for (const locale of [
     await page.goto(locale.path);
     const heading = page.getByRole('heading', { level: 1 });
     await expect(heading).toHaveAccessibleName(locale.heading);
-    await expect(
-      heading.locator('[data-headline-variant="desktop"] > span'),
-    ).toHaveText(locale.desktopLines);
-    await expect(
-      heading.locator('[data-headline-variant="mobile"] > span'),
-    ).toHaveText(locale.mobileLines);
-    await expect(page.locator('.hero-benefits > li')).toHaveCount(2);
+    await expect(heading.locator('span')).toHaveText(locale.lines);
     const heroPreview = page.getByTestId('hero-product-preview');
     await expect(heroPreview).toBeVisible();
-    await expect(heroPreview.getByTestId('hero-preview-label')).toHaveText(
-      locale.heroPreviewLabels,
-    );
+    for (const [index, label] of locale.heroPreviewLabels.entries()) {
+      await expect(heroPreview.locator('img').nth(index)).toHaveAttribute(
+        'alt',
+        label,
+      );
+    }
     await expect(heroPreview.locator('figcaption')).toHaveCount(0);
     await expect(
       heroPreview.locator('.hero-preview-desktop img'),
@@ -166,7 +150,7 @@ for (const locale of [
       desktopPreviewBox!.x + desktopPreviewBox!.width,
     );
     await expect(
-      page.getByTestId('app-screenshot-slot').locator('img'),
+      page.getByTestId('app-screenshot-slot').locator('img:visible'),
     ).toHaveAttribute('src', '/screenshots/owlaria-viewer-macos-clean.webp');
     await expect(page.locator('.app-preview-chrome')).toHaveCount(0);
     await expect(page.locator('.app-preview-caption')).toHaveCount(0);
@@ -207,7 +191,7 @@ for (const locale of [
     await expect
       .poll(() =>
         appPreview
-          .locator('img')
+          .locator('img:visible')
           .evaluate((image: HTMLImageElement) => image.naturalWidth),
       )
       .toBeGreaterThan(0);
@@ -224,43 +208,25 @@ for (const locale of [
       appPreviewAspectRatios.image,
       2,
     );
-    const firstBenefit = page.locator('.hero-benefits > li').nth(0);
-    const secondBenefit = page.locator('.hero-benefits > li').nth(1);
-    await expect(firstBenefit).toHaveCSS('border-radius', '20px');
-    const firstBenefitBox = await firstBenefit.boundingBox();
-    const secondBenefitBox = await secondBenefit.boundingBox();
-    expect(firstBenefitBox).not.toBeNull();
-    expect(secondBenefitBox).not.toBeNull();
-    expect(secondBenefitBox!.x).toBeGreaterThan(
-      firstBenefitBox!.x + firstBenefitBox!.width,
+    const reading = page.getByRole('radio', {
+      name: locale.path === '/' ? 'Reading view' : '読書画面',
+    });
+    const controls = page.getByRole('radio', {
+      name: locale.path === '/' ? 'Reader controls' : '操作画面',
+    });
+    await reading.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(controls).toBeChecked();
+    await expect(appPreview.locator('img:visible')).toHaveAttribute(
+      'src',
+      '/screenshots/owlaria-viewer-macos-controls.webp',
     );
-    await expect(
-      page.locator('.feature-grid').getByRole('heading', { level: 3 }),
-    ).toHaveCount(3);
-    await expect(page.locator('.reader-feature-card')).toBeVisible();
-    await expect(page.locator('.reader-mode-group')).toHaveCount(3);
-    await expect(page.locator('.reader-mode-icon')).toHaveCount(0);
-    const readerHeaderBox = await page
-      .locator('.reader-feature-header')
-      .boundingBox();
-    const readerModesBox = await page
-      .locator('.reader-mode-grid')
-      .boundingBox();
-    expect(readerHeaderBox).not.toBeNull();
-    expect(readerModesBox).not.toBeNull();
-    expect(readerModesBox!.y).toBeGreaterThan(
-      readerHeaderBox!.y + readerHeaderBox!.height,
+    await reading.check();
+    await expect(appPreview.locator('img:visible')).toHaveAttribute(
+      'src',
+      '/screenshots/owlaria-viewer-macos-clean.webp',
     );
-    const summaryCardBox = await page
-      .locator('.feature-grid > li')
-      .first()
-      .boundingBox();
-    const readerCardBox = await page
-      .locator('.reader-feature-card')
-      .boundingBox();
-    expect(summaryCardBox).not.toBeNull();
-    expect(readerCardBox).not.toBeNull();
-    expect(readerCardBox!.width).toBeGreaterThan(summaryCardBox!.width * 1.8);
+    await expect(page.locator('.shelf-series')).toBeVisible();
     await expect(
       page.getByRole('heading', { name: locale.platformHeading }),
     ).toBeVisible();
@@ -279,10 +245,10 @@ for (const locale of [
     await expect(page.locator('.hero-availability')).toHaveCount(0);
     await expect(page.locator('.hero-platforms')).toContainText('Mac');
     await expect(page.locator('.hero-platforms')).toContainText('iPhone');
-    await expect(page.locator('.hero-platform-icon')).toHaveCount(2);
-    await expect(page.locator('.hero-platform-icon svg')).toHaveCount(2);
-    await expect(page.locator('.hero-free-note')).toHaveCount(0);
-    await expect(page.locator('.hero-coming-soon')).toHaveCount(0);
+    await expect(page.locator('.hero-free-note')).toHaveText(
+      locale.heroFreeNote,
+    );
+    await expect(page.locator('header a[href="#get"]')).toHaveCount(0);
     await expect(page.locator('.platform-roadmap')).toContainText(
       locale.futureLabel,
     );
@@ -290,27 +256,20 @@ for (const locale of [
       'Windows',
       'Android',
     ]);
-    await expect(page.locator('.purchase-note strong')).toHaveText(
+    await expect(page.locator('#get .free-note strong')).toHaveText(
       locale.freeNote,
     );
-    await expect(page.locator('.purchase-note span')).toHaveText(
+    await expect(page.locator('#get .purchase-note span')).toHaveText(
       locale.purchaseNote,
     );
-    const freeNoteBox = await page
-      .locator('.purchase-note strong')
-      .boundingBox();
-    const purchaseNoteBox = await page
-      .locator('.purchase-note span')
-      .boundingBox();
-    expect(freeNoteBox).not.toBeNull();
-    expect(purchaseNoteBox).not.toBeNull();
-    expect(purchaseNoteBox!.y).toBeGreaterThan(
-      freeNoteBox!.y + freeNoteBox!.height / 2,
-    );
+    const freeNoteBox = (await page.locator('#get .free-note').boundingBox())!;
+    const gridBox = (await page.locator('#get .platform-grid').boundingBox())!;
+    const purchaseNoteBox = (await page
+      .locator('#get .purchase-note')
+      .boundingBox())!;
+    expect(freeNoteBox.y + freeNoteBox.height).toBeLessThan(gridBox.y);
+    expect(gridBox.y + gridBox.height).toBeLessThan(purchaseNoteBox.y);
     await expect(page.locator('main > .closing-section')).toHaveCount(0);
-    await expect(
-      page.getByRole('heading', { name: locale.principle }),
-    ).toBeVisible();
     const featureSection = page
       .getByRole('heading', { name: locale.featureHeading })
       .locator('..');
@@ -378,42 +337,21 @@ for (const locale of [
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
-    const mobileLines = page.locator('[data-headline-variant="mobile"] > span');
-    await expect(mobileLines.first()).toBeVisible();
+    await expect(page.locator('.hero-preview-desktop')).toBeHidden();
+    await expect(page.locator('.shelf-series')).toBeVisible();
+    const lines = heading.locator('span');
     expect(
-      await mobileLines.evaluateAll((lines) =>
-        lines.every(
-          (line) =>
-            line.scrollWidth <= line.clientWidth &&
-            line.getBoundingClientRect().height <=
-              Number.parseFloat(getComputedStyle(line).lineHeight) + 1,
+      await lines.evaluateAll((elements) =>
+        elements.every(
+          (el) =>
+            el.scrollWidth <= el.clientWidth &&
+            el.getBoundingClientRect().height <
+              parseFloat(getComputedStyle(el).lineHeight) * 1.3,
         ),
       ),
     ).toBe(true);
   });
 }
-
-test('hero screenshots keep breathing room before the benefit cards', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 854, height: 862 });
-  await page.goto('/ja/');
-
-  const desktopBox = await page.locator('.hero-preview-desktop').boundingBox();
-  const mobileBox = await page.locator('.hero-preview-mobile').boundingBox();
-  const benefitsBox = await page.locator('.hero-benefits').boundingBox();
-
-  expect(desktopBox).not.toBeNull();
-  expect(mobileBox).not.toBeNull();
-  expect(benefitsBox).not.toBeNull();
-  expect(
-    benefitsBox!.y -
-      Math.max(
-        desktopBox!.y + desktopBox!.height,
-        mobileBox!.y + mobileBox!.height,
-      ),
-  ).toBeGreaterThanOrEqual(48);
-});
 
 test('English hero typography leaves room for descenders', async ({ page }) => {
   await page.goto('/');
@@ -457,25 +395,12 @@ test('Japanese marketing headings wrap on phrase boundaries', async ({
   await page.setViewportSize({ width: 1332, height: 900 });
   await page.goto('/ja/');
 
-  for (const { name, lines } of [
-    {
-      name: 'フォルダはそのまま。整理も、読み方も、思いどおりに。',
-      lines: ['フォルダはそのまま。', '整理も、読み方も、', '思いどおりに。'],
-    },
-    {
-      name: 'フォルダを超えて、見つかる本棚へ。',
-      lines: ['フォルダを超えて、', '見つかる本棚へ。'],
-    },
-    {
-      name: 'Macにも、iPhoneにも。Owlariaを。',
-      lines: ['Macにも、iPhoneにも。', 'Owlariaを。'],
-    },
-  ]) {
-    const heading = page.getByRole('heading', { name });
-    await expect(
-      heading.locator('[data-headline-variant="desktop"] > span'),
-    ).toHaveText(lines);
-  }
+  const heading = page.getByRole('heading', {
+    name: 'フォルダを超えて、見つかる本棚へ。',
+  });
+  await expect(
+    heading.locator('[data-headline-variant="desktop"] > span'),
+  ).toHaveText(['フォルダを超えて、', '見つかる本棚へ。']);
 });
 
 test('homepage remains usable without JavaScript', async ({ browser }) => {
@@ -484,12 +409,12 @@ test('homepage remains usable without JavaScript', async ({ browser }) => {
   await page.goto('/');
   await expect(
     page.getByRole('heading', {
-      name: 'Keep your folders. Build the comic library you want.',
+      name: 'Your folders. Your bookshelf.',
     }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', {
-      name: 'Organize without touching files',
+      name: 'One shelf for every series.',
       exact: true,
     }),
   ).toBeVisible();
@@ -509,7 +434,7 @@ test('homepage uses responsive content grids', async ({ page }) => {
     {
       width: 829,
       height: 862,
-      featureColumns: 2,
+      featureColumns: 1,
       capabilityColumns: 2,
       platformColumns: 2,
       compatibilityColumns: 1,
@@ -560,7 +485,7 @@ test('homepage uses responsive content grids', async ({ page }) => {
     ).toBeLessThanOrEqual(overflow.viewportWidth);
 
     for (const [selector, expectedColumns] of [
-      ['.feature-grid', viewport.featureColumns],
+      ['.feature-section', viewport.featureColumns],
       ['.capability-grid', viewport.capabilityColumns],
       ['.platform-grid', viewport.platformColumns],
       ['.compatibility-section', viewport.compatibilityColumns],

@@ -25,7 +25,17 @@ for (const path of ['/', '/ja/']) {
       const previewBox = await page
         .getByTestId('hero-product-preview')
         .boundingBox();
-      expect(actionBox!.y + actionBox!.height).toBeLessThan(previewBox!.y);
+      if (viewport.width === 390) {
+        expect(actionBox!.y + actionBox!.height).toBeLessThan(previewBox!.y);
+      } else {
+        expect(actionBox!.x + actionBox!.width).toBeLessThan(previewBox!.x);
+        await expect(page.locator('.hero-preview-desktop')).toBeInViewport({
+          ratio: 1,
+        });
+        await expect(page.locator('.hero-preview-mobile')).toBeInViewport({
+          ratio: 1,
+        });
+      }
       await action.click();
       await expect(page).toHaveURL(new RegExp(`${path}features/$`));
     });
@@ -79,7 +89,7 @@ for (const path of ['/', '/ja/', '/features/', '/ja/features/']) {
 }
 
 for (const width of [320, 390]) {
-  test(`product screens leave room before the next card at ${width}px`, async ({
+  test(`the large iPhone preview leads into the Mac series view at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -87,11 +97,10 @@ for (const width of [320, 390]) {
     await page.goto('/ja/');
     await page.evaluate(() => document.fonts.ready);
     const phone = await page.locator('.hero-preview-mobile').boundingBox();
-    const desktop = await page.locator('.hero-preview-desktop').boundingBox();
-    const benefits = await page.locator('.hero-benefits').boundingBox();
-    expect(
-      benefits!.y -
-        Math.max(phone!.y + phone!.height, desktop!.y + desktop!.height),
-    ).toBeGreaterThanOrEqual(48);
+    await expect(page.locator('.hero-preview-desktop')).toBeHidden();
+    expect(phone!.width).toBeGreaterThanOrEqual(width * 0.6);
+    const series = await page.locator('.shelf-series').boundingBox();
+    expect(series!.y - (phone!.y + phone!.height)).toBeGreaterThanOrEqual(48);
+    expect(series!.width).toBeGreaterThan(phone!.width);
   });
 }

@@ -22,6 +22,7 @@ type SiteCopy = {
   language: string;
   languageName: string;
   footer: {
+    appleCredit: string;
     product: string;
     support: string;
     legal: string;
@@ -47,6 +48,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     language: 'Language',
     languageName: '日本語',
     footer: {
+      appleCredit:
+        'Apple, the Apple logo, Mac, macOS, iPhone, Face ID, and Touch ID are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.',
       product: 'Product',
       support: 'Support',
       legal: 'Legal',
@@ -102,6 +105,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     language: '言語',
     languageName: 'English',
     footer: {
+      appleCredit:
+        'Apple、Appleのロゴ、Mac、macOS、iPhone、Face ID、Touch IDは、米国およびその他の国や地域で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。',
       product: 'プロダクト',
       support: 'サポート',
       legal: '法的情報',

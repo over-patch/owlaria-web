@@ -1,13 +1,12 @@
 ---
-import { homeCopy, platformAction, platformsFor } from '../../content/home';
+import { homeCopy, platformsFor } from '../../content/home';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineLines from '../HeadlineLines.astro';
 import PlansTeaser from '../plans/PlansTeaser.astro';
 import SemanticPhraseText from '../SemanticPhraseText.astro';
 import HomeCapabilityIcon from './HomeCapabilityIcon.astro';
-import PlatformCard from './PlatformCard.astro';
-import PlatformIcon from './PlatformIcon.astro';
+import StorePicker from './StorePicker.astro';
 
 interface Props {
   locale: Locale;
@@ -15,6 +14,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = homeCopy[locale];
+const platforms = platformsFor(locale);
+const available = platforms.some(({ storeUrl }) => storeUrl);
+const { actions, preview } = copy.hero;
 ---
 
 <SiteLayout
@@ -25,132 +27,88 @@ const copy = homeCopy[locale];
 >
   <section class="home-hero shell">
     <div class="hero-copy">
+      <p class="hero-platforms">{copy.hero.kicker}</p>
       <h1 aria-label={copy.hero.heading}>
-        <span
-          class="headline-lines"
-          data-headline-variant="desktop"
-          aria-hidden="true"
-        >
-          {copy.hero.desktopLines.map((line) => <span>{line}</span>)}
-        </span>
-        <span
-          class="headline-lines"
-          data-headline-variant="mobile"
-          aria-hidden="true"
-        >
-          {copy.hero.mobileLines.map((line) => <span>{line}</span>)}
-        </span>
+        {copy.hero.lines.map((line) => <span aria-hidden="true">{line}</span>)}
       </h1>
       <p class="hero-description">{copy.hero.description}</p>
-      <p class="hero-platforms">
-        <span class="hero-platform-item">
-          <span class="hero-platform-icon" aria-hidden="true">
-            <PlatformIcon platform="macos" />
-          </span>
-          <span>Mac</span>
-        </span>
-        <span aria-hidden="true">·</span>
-        <span class="hero-platform-item">
-          <span class="hero-platform-icon" aria-hidden="true">
-            <PlatformIcon platform="ios" />
-          </span>
-          <span>iPhone</span>
-        </span>
-      </p>
       <div class="hero-actions">
-        <a class="primary-link" href={localePath(locale, '/features/')}>
-          {copy.hero.actions.features}<span aria-hidden="true">→</span>
+        <a
+          class="primary-link"
+          href={available ? '#get' : localePath(locale, '/features/')}
+        >
+          {available ? actions.start : actions.features}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d={available
+                ? 'M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4'
+                : 'M4 12h16m-7-7 7 7-7 7'}></path>
+          </svg>
         </a>
-        <a class="secondary-link" href={localePath(locale, '/plans/')}>
-          {copy.hero.actions.purchases}<span aria-hidden="true">→</span>
+        <a
+          class="secondary-link"
+          href={available ? '#feature-heading' : localePath(locale, '/plans/')}
+        >
+          {available ? actions.tour : actions.purchases}<span aria-hidden="true"
+            >{available ? '↓' : '→'}</span
+          >
         </a>
       </div>
-      <figure
-        class="hero-product-preview"
-        aria-label={copy.hero.preview.label}
-        data-testid="hero-product-preview"
-      >
-        <div class="hero-preview-stage">
-          <div class="hero-preview-frame hero-preview-desktop">
-            <img
-              src="/screenshots/owlaria-library-macos.webp"
-              width="1600"
-              height="1037"
-              alt={copy.hero.preview.desktopLabel}
-              fetchpriority="high"
-            />
-            <strong class="sr-only" data-testid="hero-preview-label">
-              {copy.hero.preview.desktopLabel}
-            </strong>
-          </div>
-          <div class="hero-preview-frame hero-preview-mobile">
-            <img
-              src="/screenshots/owlaria-library-ios.webp"
-              width="603"
-              height="1311"
-              alt={copy.hero.preview.mobileLabel}
-            />
-            <strong class="sr-only" data-testid="hero-preview-label">
-              {copy.hero.preview.mobileLabel}
-            </strong>
-          </div>
-        </div>
-      </figure>
-      <ul class="hero-benefits" aria-label={copy.hero.description}>
-        {
-          copy.hero.benefits.map((benefit) => (
-            <li>
-              <h2>{benefit.title}</h2>
-              <p>{benefit.body}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <p class="hero-free-note">{copy.platforms.heroFreeNote}</p>
     </div>
+    <figure
+      class="hero-product-preview"
+      aria-label={preview.label}
+      data-testid="hero-product-preview"
+    >
+      <div class="hero-preview-desktop">
+        <img
+          src="/screenshots/owlaria-library-macos.webp"
+          width="1600"
+          height="1000"
+          alt={preview.desktopLabel}
+          fetchpriority="high"
+          loading="lazy"
+        />
+      </div>
+      <div class="hero-preview-mobile">
+        <img
+          src="/screenshots/owlaria-library-ios.webp"
+          width="603"
+          height="1311"
+          alt={preview.mobileLabel}
+          fetchpriority="high"
+        />
+      </div>
+    </figure>
   </section>
 
   <section class="feature-section shell" aria-labelledby="feature-heading">
     <div class="section-heading" data-reveal>
       <p class="eyebrow">{copy.features.eyebrow}</p>
-      <h2 id="feature-heading" aria-label={copy.features.heading}>
-        <HeadlineLines
-          desktopLines={copy.features.desktopLines}
-          mobileLines={copy.features.mobileLines}
-        />
-      </h2>
+      <h2 id="feature-heading">{copy.features.heading}</h2>
+      <p>{copy.features.body}</p>
     </div>
-    <ul class="feature-grid" role="list">
-      {
-        copy.features.items.map((feature) => (
-          <li data-reveal>
-            <h3>{feature.title}</h3>
-            <p>{feature.body}</p>
-          </li>
-        ))
-      }
-      <li class="reader-feature-card" data-reveal>
-        <div class="reader-feature-header">
-          <h3>{copy.features.reader.title}</h3>
-          <p>{copy.features.reader.body}</p>
-        </div>
-        <div class="reader-mode-grid">
-          {
-            copy.features.reader.modes.map((mode) => (
-              <section class="reader-mode-group">
-                <div class="reader-mode-heading">
-                  <h4>{mode.title}</h4>
-                </div>
-                <ul>
-                  {mode.options.map((option) => (
-                    <li>{option}</li>
-                  ))}
-                </ul>
-              </section>
-            ))
-          }
-        </div>
-      </li>
-    </ul>
+    <figure class="shelf-preview" data-reveal>
+      <img
+        class="shelf-series"
+        src="/screenshots/owlaria-series-macos.webp"
+        alt={copy.features.seriesAlt}
+        width="1600"
+        height="1078"
+        loading="lazy"
+      />
+    </figure>
   </section>
 
   <section
@@ -161,9 +119,30 @@ const copy = homeCopy[locale];
       <p class="eyebrow">{copy.screenshotShowcase.eyebrow}</p>
       <h2 id="app-preview-heading">{copy.screenshotShowcase.heading}</h2>
       <p>{copy.screenshotShowcase.body}</p>
+      <div
+        class="reader-toggle"
+        role="radiogroup"
+        aria-labelledby="app-preview-heading"
+      >
+        {
+          (['reading', 'controls'] as const).map((mode) => (
+            <label>
+              <input
+                type="radio"
+                name="reader-mode"
+                value={mode}
+                checked={mode === 'reading'}
+                aria-controls="reader-preview"
+              />
+              <span>{copy.screenshotShowcase[mode]}</span>
+            </label>
+          ))
+        }
+      </div>
     </div>
     <figure
       class="app-preview-frame"
+      id="reader-preview"
       data-testid="app-screenshot-slot"
       data-reveal
     >
@@ -172,7 +151,16 @@ const copy = homeCopy[locale];
         src="/screenshots/owlaria-viewer-macos-clean.webp"
         width="1600"
         height="1077"
-        alt={copy.screenshotShowcase.placeholderLabel}
+        alt={copy.screenshotShowcase.cleanAlt}
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="app-preview-image"
+        src="/screenshots/owlaria-viewer-macos-controls.webp"
+        width="1600"
+        height="1077"
+        alt={copy.screenshotShowcase.controlsAlt}
         loading="lazy"
         decoding="async"
       />
@@ -255,43 +243,7 @@ const copy = homeCopy[locale];
 
   <PlansTeaser {locale} />
 
-  <section class="platform-section shell" aria-labelledby="platform-heading">
-    <div class="section-heading" data-reveal>
-      <p class="eyebrow">{copy.platforms.eyebrow}</p>
-      <h2 id="platform-heading" aria-label={copy.platforms.heading}>
-        <HeadlineLines
-          desktopLines={copy.platforms.desktopLines}
-          mobileLines={copy.platforms.mobileLines}
-        />
-      </h2>
-      <p>{copy.platforms.body}</p>
-    </div>
-    <div class="platform-grid">
-      {
-        platformsFor(locale).map((platform) => (
-          <PlatformCard
-            platform={platform}
-            label={copy.platforms.labels[platform.id]}
-            action={platformAction(
-              platform,
-              copy.platforms.labels[platform.id].detail,
-              copy.platforms.comingSoon,
-            )}
-          />
-        ))
-      }
-    </div>
-    <div class="platform-roadmap" data-reveal>
-      <span>{copy.platforms.futureLabel}</span>
-      <ul>
-        {copy.platforms.futurePlatforms.map((platform) => <li>{platform}</li>)}
-      </ul>
-    </div>
-    <p class="purchase-note">
-      <strong>{copy.platforms.freeNote}</strong>
-      <span>{copy.platforms.purchaseNote}</span>
-    </p>
-  </section>
+  <StorePicker {locale} {platforms} />
   <script>
     import '../../scripts/motion';
   </script>

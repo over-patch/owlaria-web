@@ -1,0 +1,304 @@
+---
+import { homeCopy, type Platform } from '../../content/home';
+import type { Locale } from '../../i18n/config';
+import PlatformCard from './PlatformCard.astro';
+import PlatformIcon from './PlatformIcon.astro';
+
+interface Props {
+  locale: Locale;
+  platforms: Platform[];
+}
+const { locale, platforms } = Astro.props;
+const copy = homeCopy[locale].platforms;
+const initial = platforms.find((platform) => platform.storeUrl);
+---
+
+<section
+  id="get"
+  tabindex="-1"
+  class="platform-section store-panel"
+  aria-labelledby="platform-heading"
+>
+  <div class="store-content">
+    <img
+      class="app-mark"
+      src="/owlaria-app-icon.png"
+      alt=""
+      width="72"
+      height="72"
+    />
+    <h2 id="platform-heading">
+      {initial ? copy.heading : copy.pendingHeading}
+    </h2>
+    <p class="free-note">
+      <strong>{copy.freeNote}</strong><span>{copy.included}</span>
+    </p>
+    {
+      initial ? (
+        <div class="store-picker">
+          <div class="device" role="radiogroup" aria-label={copy.deviceLabel}>
+            {platforms.map(({ id, storeUrl }) => (
+              <label>
+                <input
+                  type="radio"
+                  name="store-platform"
+                  value={id}
+                  checked={initial.id === id}
+                  disabled={!storeUrl}
+                />
+                <span>
+                  <PlatformIcon platform={id} />
+                  {copy.labels[id].device}
+                </span>
+                {!storeUrl && <small>{copy.comingSoon}</small>}
+              </label>
+            ))}
+          </div>
+          <div class="actions">
+            {platforms.map(
+              ({ id, storeUrl }) =>
+                storeUrl && (
+                  <div
+                    class="destination"
+                    data-platform={id}
+                    data-testid={`platform-${id}`}
+                  >
+                    <a
+                      href={storeUrl}
+                      rel="external"
+                      aria-label={copy.labels[id].download}
+                    >
+                      <img src={`/badges/${id}-${locale}.svg`} alt="" />
+                      <span>{copy.labels[id].download}</span>
+                    </a>
+                  </div>
+                ),
+            )}
+          </div>
+        </div>
+      ) : (
+        <div class="platform-grid">
+          {platforms.map((platform) => (
+            <PlatformCard {platform} {locale} />
+          ))}
+        </div>
+      )
+    }
+    <div class="terms">
+      <p class="purchase-note">
+        {copy.purchaseNote.map((line) => <span>{line}</span>)}
+      </p>
+      <div class="platform-roadmap" data-reveal>
+        <span>{copy.futureLabel}</span>
+        <ul>{copy.futurePlatforms.map((platform) => <li>{platform}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Pick the narrow layout's default once. Native radios handle every later change.
+  const phone = document.querySelector<HTMLInputElement>(
+    '.store-picker input[value="ios"]:enabled',
+  );
+  if (phone && matchMedia('(max-width: 48rem)').matches) phone.checked = true;
+</script>
+<style>
+  .store-panel {
+    isolation: isolate;
+    padding: 0;
+  }
+  .store-panel::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 245px 166px at 50% 16%, #26245e9c, transparent),
+      radial-gradient(ellipse 250px 190px at 57% 42%, #0b2b452e, transparent);
+    mask-image: linear-gradient(
+      transparent,
+      #000 80px,
+      #000 calc(100% - 48px),
+      transparent
+    );
+    pointer-events: none;
+    content: '';
+  }
+  .store-content {
+    width: min(100%, var(--container));
+    margin: 0 auto;
+    padding: 44px 20px 35px;
+    text-align: center;
+  }
+  .app-mark {
+    margin: auto;
+    border-radius: 18px;
+    box-shadow:
+      0 8px 33px #4672ff4a,
+      0 0 0 1px #b6d6ff2e;
+  }
+  #platform-heading {
+    font-size: 34px;
+    letter-spacing: -0.04em;
+    line-height: 1.32;
+    font-weight: 775;
+    margin: 17px 0 12px;
+  }
+  .free-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    font-size: 15px;
+    color: #b7c5de;
+    margin: 0;
+  }
+  .free-note strong {
+    color: #64e5ff;
+    font-weight: 690;
+  }
+  .device {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 999px;
+    background: #080e20;
+    border: 1px solid #869ed84d;
+    padding: 4px;
+    width: min(100%, 296px);
+    margin: 31px auto 0;
+  }
+  .device label {
+    position: relative;
+    cursor: pointer;
+  }
+  .device input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    margin: 0;
+  }
+  .device span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    color: #b5c2db;
+    letter-spacing: 0.01em;
+    font-weight: 560;
+    font-size: 15px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+  }
+  .device :global(svg) {
+    width: 19px;
+    height: 19px;
+  }
+  .device input:checked + span {
+    background: #adcfff;
+    color: #06122a;
+    font-weight: 720;
+    box-shadow: 0 3px 16px #243d7640;
+  }
+  .device input:focus-visible + span {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .destination img {
+    display: none;
+    height: 48px;
+    width: auto;
+  }
+  .terms {
+    border-top: 1px solid #a4baff28;
+    padding-top: 21px;
+    max-width: 416px;
+    margin: auto;
+    color: #aeb9d5;
+    font-size: 13px;
+    line-height: 1.8;
+    text-wrap: pretty;
+    text-align: center;
+  }
+  .terms p {
+    margin: 0;
+  }
+
+  .device input:disabled,
+  .device label:has(:disabled) {
+    cursor: default;
+  }
+  .device input:disabled + span {
+    color: #95a6c2;
+  }
+  .device small {
+    display: block;
+    margin: -4px 0 6px;
+    color: #abbad6;
+    font-size: 0.75rem;
+  }
+  .actions {
+    padding: 14px 0 21px;
+  }
+  .destination {
+    display: flex;
+    padding: 12px;
+    justify-content: center;
+  }
+  /* Older browsers retain both direct links even without the picker. */
+  @supports selector(:has(input:checked)) {
+    .device {
+      display: grid;
+    }
+    .destination,
+    .destination span {
+      display: none;
+    }
+    .destination img {
+      display: block;
+    }
+    .store-picker:has(input[value='macos']:checked) [data-platform='macos'],
+    .store-picker:has(input[value='ios']:checked) [data-platform='ios'] {
+      display: flex;
+    }
+  }
+  .destination a {
+    border-radius: 8px;
+  }
+  .purchase-note span {
+    display: block;
+  }
+  .platform-roadmap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 12px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #99a8c6;
+    font-weight: 540;
+  }
+  .platform-roadmap ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    color: #bdcbe3;
+    font-weight: 610;
+  }
+  .platform-roadmap li + li::before {
+    content: ' · ' / '';
+    white-space: pre;
+  }
+  :lang(ja).platform-roadmap li + li::before {
+    content: '・' / '';
+  }
+  .platform-grid {
+    margin-bottom: 32px;
+    text-align: start;
+  }
+</style>

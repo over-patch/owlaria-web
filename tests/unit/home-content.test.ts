@@ -4,39 +4,17 @@ import { homeCopy, platformAction, platformsFor } from '../../src/content/home';
 
 describe('homepage content', () => {
   it('leads with turning existing folders into a comic library', () => {
-    expect(homeCopy.en.hero.heading).toBe(
-      'Keep your folders. Build the comic library you want.',
+    expect(homeCopy.en.hero.heading).toBe('Your folders. Your bookshelf.');
+    expect(homeCopy.ja.hero.heading).toBe('フォルダのまま、自分の本棚へ。');
+    expect(homeCopy.en.hero.description).toContain(
+      'without changing the original files',
     );
-    expect(homeCopy.ja.hero.heading).toBe(
-      'フォルダはそのまま。理想のコミックライブラリへ。',
-    );
-    expect(homeCopy.en.hero.description).toBe(
-      'A comic library that does not clutter your storage',
-    );
-    expect(homeCopy.ja.hero.description).toBe(
-      '保存先を汚さないコミックライブラリ',
-    );
-    expect(homeCopy.en.hero.benefits).toEqual([
-      {
-        title: 'Add your folders as they are',
-        body: 'Add NAS and local folders to Owlaria without changing their structure.',
-      },
-      {
-        title: 'Keep your storage uncluttered',
-        body: 'Owlaria keeps tags, series, ratings, and covers separate from your storage, without changing folders or writing extra management files.',
-      },
-    ]);
-    expect(homeCopy.ja.hero.benefits).toEqual([
-      {
-        title: '今のフォルダをそのまま登録',
-        body: 'NASやローカルフォルダを、構成を変えずにOwlariaへ登録できます。',
-      },
-      {
-        title: 'フォルダは汚さない',
-        body: 'タグ・シリーズ・評価・表紙などはOwlariaの中で管理。ファイルやフォルダ構成を変えず、余計な管理ファイルも書き込みません。',
-      },
-    ]);
-    expect(homeCopy.ja.hero.heading).not.toBe(homeCopy.en.hero.heading);
+    expect(homeCopy.ja.hero.description).toContain('元のファイルを変えずに');
+    for (const locale of ['en', 'ja'] as const) {
+      const hero = homeCopy[locale].hero;
+      expect(hero.lines.join(locale === 'ja' ? '' : ' ')).toBe(hero.heading);
+      expect(hero.description).toContain('NAS');
+    }
   });
 
   it('keeps the homepage focused by omitting a duplicate product story', () => {
@@ -54,63 +32,29 @@ describe('homepage content', () => {
   });
 
   it('offers useful next steps in the hero', () => {
-    expect(homeCopy.en.hero.actions).toEqual({
-      features: 'Explore features',
-      purchases: 'Compare plans',
-    });
-    expect(homeCopy.ja.hero.actions).toEqual({
-      features: '機能を見る',
-      purchases: 'プランを比較する',
-    });
+    expect(homeCopy.en.hero.actions.start).toBe('Start for free');
+    expect(homeCopy.ja.hero.actions.start).toBe('無料で始める');
+    expect(homeCopy.en.hero.actions.tour).toBe('Take a tour');
+    expect(homeCopy.ja.hero.actions.tour).toBe('使い方を見る');
   });
 
-  it('leads with the three concrete Owlaria advantages', () => {
-    expect(homeCopy.en.features.heading).toBe(
-      'Keep your folders. Organize and read your way.',
-    );
-    expect(homeCopy.ja.features.heading).toBe(
-      'フォルダはそのまま。整理も、読み方も、思いどおりに。',
-    );
-    expect(homeCopy.en.features.items.map(({ title }) => title)).toEqual([
-      'Add folders as they are',
-      'Organize without touching files',
-    ]);
-    expect(homeCopy.ja.features.items.map(({ title }) => title)).toEqual([
-      'フォルダをそのまま登録',
-      '原本に触れずに整理',
-    ]);
-    expect(homeCopy.ja.features.reader).toEqual({
-      title: 'コミックに合わせて読み方を選択',
-      body: '作品やその日の読み方に合わせて、表示スタイルをいつでも切り替えられます。',
-      modes: [
-        {
-          title: '作品に合わせた読書方向',
-          options: ['右から左', '左から右', '縦スクロール'],
-        },
-        {
-          title: 'ページの表示方法',
-          options: ['単ページ', '見開き'],
-        },
-        {
-          title: '連続スクロール表示',
-          options: ['連続スクロール'],
-        },
-      ],
-    });
+  it('keeps organization separate from source files', () => {
+    expect(homeCopy.en.features.body).toContain('inside Owlaria');
+    expect(homeCopy.ja.features.body).toContain('Owlariaの中');
   });
 
   it('describes the localized macOS screenshot showcase', () => {
-    expect(homeCopy.en.screenshotShowcase).toEqual({
+    expect(homeCopy.en.screenshotShowcase).toMatchObject({
       eyebrow: 'See Owlaria in action',
       heading: 'When you read, nothing gets in the way.',
       body: 'Switch between single pages and spreads to suit each comic.',
-      placeholderLabel: 'A comic spread in the Owlaria viewer on macOS',
+      cleanAlt: 'A comic spread in the Owlaria viewer on macOS',
     });
-    expect(homeCopy.ja.screenshotShowcase).toEqual({
+    expect(homeCopy.ja.screenshotShowcase).toMatchObject({
       eyebrow: '実際のアプリ画面',
       heading: '読むときは、作品だけに集中。',
       body: '単ページも見開きも、作品に合わせて心地よく表示できます。',
-      placeholderLabel: 'macOS版Owlariaビューアで表示したコミックの見開き',
+      cleanAlt: 'macOS版Owlariaビューアで表示したコミックの見開き',
     });
   });
 
@@ -203,17 +147,21 @@ describe('homepage content', () => {
 
   it('leads with free access while keeping paid upgrades platform-specific', () => {
     expect(homeCopy.en.platforms.freeNote).toBe(
-      'Use every feature free with one library and up to 100 books.',
+      'Free for 1 library and up to 100 books',
     );
-    expect(homeCopy.en.platforms.purchaseNote).toBe(
-      'Owlaria Plus removes the library and book limits with a one-time purchase for each operating system. Check the App Store price shown in the app.',
-    );
-    expect(homeCopy.ja.platforms.freeNote).toBe(
-      'すべての機能を1ライブラリ・100冊まで無料で利用できます。',
-    );
-    expect(homeCopy.ja.platforms.purchaseNote).toBe(
-      'Owlaria Plusは、ライブラリ数と冊数の上限を解除するOSごとの買い切りです。価格はアプリ内のApp Store表示をご確認ください。',
-    );
+    expect(homeCopy.en.platforms.included).toBe('Every feature is included.');
+    expect(homeCopy.en.platforms.purchaseNote).toEqual([
+      'Owlaria Plus is a one-time purchase per operating system.',
+      'It removes the library and book limits.',
+      'Check the App Store price shown in the app.',
+    ]);
+    expect(homeCopy.ja.platforms.freeNote).toBe('1ライブラリ・100冊まで無料');
+    expect(homeCopy.ja.platforms.included).toBe('すべての機能を使えます。');
+    expect(homeCopy.ja.platforms.purchaseNote).toEqual([
+      'Owlaria PlusはOSごとの買い切りです。',
+      'ライブラリ数と冊数の上限を解除できます。',
+      '価格はアプリ内のApp Store表示をご確認ください。',
+    ]);
     expect(homeCopy.en.platforms.heroFreeNote).toBe(
       'Free: 1 library · 100 books',
     );
