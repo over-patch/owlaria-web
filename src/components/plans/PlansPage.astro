@@ -1,6 +1,6 @@
 ---
 import { plansCopy } from '../../content/plans';
-import { homeCopy, platformAction, platformsFor } from '../../content/home';
+import { platformsFor } from '../../content/home';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PlatformCard from '../home/PlatformCard.astro';
@@ -9,7 +9,6 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = plansCopy[locale];
-const platformCopy = homeCopy[locale].platforms;
 ---
 
 <SiteLayout
@@ -112,15 +111,7 @@ const platformCopy = homeCopy[locale].platforms;
       <div class="platform-grid">
         {
           platformsFor(locale).map((platform) => (
-            <PlatformCard
-              platform={platform}
-              label={platformCopy.labels[platform.id]}
-              action={platformAction(
-                platform,
-                platformCopy.labels[platform.id].detail,
-                platformCopy.comingSoon,
-              )}
-            />
+            <PlatformCard {platform} {locale} />
           ))
         }
       </div>

@@ -113,7 +113,7 @@ const featureScreenshots = {
   organize: {
     image: '/screenshots/owlaria-library-macos.webp',
     width: 1600,
-    height: 1037,
+    height: 1000,
   },
   library: {
     image: '/screenshots/owlaria-series-macos.webp',

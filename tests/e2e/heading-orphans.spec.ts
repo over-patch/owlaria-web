@@ -43,7 +43,7 @@ for (const fallback of [false, true]) {
         });
       }
 
-      for (const { path, title, width } of [
+      for (const { path, title, width, level = 3 } of [
         {
           path: '/features/',
           title: 'The folders you already use',
@@ -55,7 +55,12 @@ for (const fallback of [false, true]) {
           width: 320,
         },
         { path: '/ja/features/', title: 'プライベートライブラリ', width: 320 },
-        { path: '/', title: 'Organize without touching files', width: 390 },
+        {
+          path: '/',
+          title: 'One shelf for every series.',
+          width: 390,
+          level: 2,
+        },
         { path: '/ja/', title: 'ファイル移動を追跡', width: 1440 },
         { path: '/ja/', title: '読書を振り返る統計', width: 1440 },
       ]) {
@@ -64,7 +69,7 @@ for (const fallback of [false, true]) {
           await page.goto(path);
           await page.evaluate(() => document.fonts.ready);
           const heading = page.getByRole('heading', {
-            level: 3,
+            level,
             name: title,
             exact: true,
           });

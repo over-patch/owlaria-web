@@ -28,13 +28,12 @@ export type HomeCopy = {
   hero: {
     description: string;
     heading: string;
-    desktopLines: string[];
-    mobileLines: string[];
-    benefits: Array<{
-      title: string;
-      body: string;
-    }>;
+    kicker: string;
+    lines: [string, string];
     actions: {
+      get: string;
+      start: string;
+      tour: string;
       features: string;
       purchases: string;
     };
@@ -61,26 +60,17 @@ export type HomeCopy = {
   features: {
     eyebrow: string;
     heading: string;
-    desktopLines: string[];
-    mobileLines: string[];
-    items: Array<{
-      title: string;
-      body: string;
-    }>;
-    reader: {
-      title: string;
-      body: string;
-      modes: Array<{
-        title: string;
-        options: string[];
-      }>;
-    };
+    body: string;
+    seriesAlt: string;
   };
   screenshotShowcase: {
     eyebrow: string;
     heading: string;
     body: string;
-    placeholderLabel: string;
+    cleanAlt: string;
+    controlsAlt: string;
+    reading: string;
+    controls: string;
   };
   compatibility: {
     eyebrow: string;
@@ -91,18 +81,20 @@ export type HomeCopy = {
     passwordFormats: string;
   };
   platforms: {
-    eyebrow: string;
     heading: string;
-    desktopLines: string[];
-    mobileLines: string[];
-    body: string;
+    pendingHeading: string;
+    included: string;
     heroFreeNote: string;
     freeNote: string;
-    purchaseNote: string;
+    deviceLabel: string;
+    purchaseNote: string[];
     comingSoon: string;
     futureLabel: string;
     futurePlatforms: string[];
-    labels: Record<PlatformId, { name: string; detail: string }>;
+    labels: Record<
+      PlatformId,
+      { name: string; device: string; detail: string; download: string }
+    >;
   };
 };
 
@@ -156,31 +148,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'Read and organize comics from NAS and local folders without modifying your source files. A comic viewer and library with two-page spreads, saved reading positions, and series management.',
     },
     hero: {
-      description: 'A comic library that does not clutter your storage',
-      heading: 'Keep your folders. Build the comic library you want.',
-      desktopLines: [
-        'Keep your folders.',
-        'Build the comic library',
-        'you want.',
-      ],
-      mobileLines: [
-        'Keep your',
-        'folders.',
-        'Build the',
-        'comic library',
-        'you want.',
-      ],
-      benefits: [
-        {
-          title: 'Add your folders as they are',
-          body: 'Add NAS and local folders to Owlaria without changing their structure.',
-        },
-        {
-          title: 'Keep your storage uncluttered',
-          body: 'Owlaria keeps tags, series, ratings, and covers separate from your storage, without changing folders or writing extra management files.',
-        },
-      ],
+      kicker: 'Comic reader for Mac and iPhone',
+      heading: 'Your folders. Your bookshelf.',
+      lines: ['Your folders.', 'Your bookshelf.'],
+      description:
+        'Organize and read comics from your NAS or local folders without changing the original files.',
       actions: {
+        get: 'Get Owlaria',
+        start: 'Start for free',
+        tour: 'Take a tour',
         features: 'Explore features',
         purchases: 'Compare plans',
       },
@@ -191,44 +167,19 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       },
     },
     features: {
-      eyebrow: 'From folders to reading',
-      heading: 'Keep your folders. Organize and read your way.',
-      desktopLines: ['Keep your folders.', 'Organize and read', 'your way.'],
-      mobileLines: ['Keep your', 'folders.', 'Organize and', 'read your way.'],
-      items: [
-        {
-          title: 'Add folders as they are',
-          body: 'Bring multiple SMB NAS locations and local folders into one library without moving or renaming your books.',
-        },
-        {
-          title: 'Organize without touching files',
-          body: 'Titles, tags, series, ratings, and custom covers stay inside Owlaria. Your source files and folders keep their existing structure.',
-        },
-      ],
-      reader: {
-        title: 'Read every comic your way.',
-        body: 'Switch viewing styles at any time to match the comic and how you want to read.',
-        modes: [
-          {
-            title: 'Reading direction',
-            options: ['Right-to-left', 'Left-to-right', 'Vertical scrolling'],
-          },
-          {
-            title: 'Page display',
-            options: ['Single page', 'Spread'],
-          },
-          {
-            title: 'Keep scrolling',
-            options: ['Continuous scroll'],
-          },
-        ],
-      },
+      eyebrow: 'Organize',
+      heading: 'One shelf for every series.',
+      body: 'Bring folders from different drives and SMB shares into one library. Series, tags, ratings, and covers stay inside Owlaria, so your folders stay as you left them.',
+      seriesAlt: 'A comic series and its volumes in Owlaria for Mac',
     },
     screenshotShowcase: {
       eyebrow: 'See Owlaria in action',
       heading: 'When you read, nothing gets in the way.',
       body: 'Switch between single pages and spreads to suit each comic.',
-      placeholderLabel: 'A comic spread in the Owlaria viewer on macOS',
+      reading: 'Reading view',
+      controls: 'Reader controls',
+      controlsAlt: 'A comic spread with viewer controls in Owlaria for Mac',
+      cleanAlt: 'A comic spread in the Owlaria viewer on macOS',
     },
     compatibility: {
       eyebrow: 'Compatibility',
@@ -276,21 +227,33 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
     },
     platforms: {
-      eyebrow: 'Choose your platform',
-      heading: 'Owlaria for Mac. Owlaria for iPhone.',
-      desktopLines: ['Owlaria for Mac.', 'Owlaria for iPhone.'],
-      mobileLines: ['Owlaria for', 'Mac.', 'Owlaria for', 'iPhone.'],
-      body: 'On Mac and iPhone, starting free.',
+      heading: 'Get Owlaria',
+      pendingHeading: 'Supported devices',
+      included: 'Every feature is included.',
       heroFreeNote: 'Free: 1 library · 100 books',
-      freeNote: 'Use every feature free with one library and up to 100 books.',
-      purchaseNote:
-        'Owlaria Plus removes the library and book limits with a one-time purchase for each operating system. Check the App Store price shown in the app.',
+      freeNote: 'Free for 1 library and up to 100 books',
+      deviceLabel: 'Choose a device',
+      purchaseNote: [
+        'Owlaria Plus is a one-time purchase per operating system.',
+        'It removes the library and book limits.',
+        'Check the App Store price shown in the app.',
+      ],
       comingSoon: 'Coming soon',
       futureLabel: 'Also planned',
       futurePlatforms: ['Windows', 'Android'],
       labels: {
-        macos: { name: 'Owlaria for Mac', detail: 'Mac App Store' },
-        ios: { name: 'Owlaria for iPhone', detail: 'App Store' },
+        macos: {
+          name: 'Owlaria for Mac',
+          device: 'Mac',
+          detail: 'Mac App Store',
+          download: 'Download Owlaria for Mac on the Mac App Store',
+        },
+        ios: {
+          name: 'Owlaria for iPhone',
+          device: 'iPhone',
+          detail: 'App Store',
+          download: 'Download Owlaria for iPhone on the App Store',
+        },
       },
     },
   },
@@ -301,30 +264,15 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'NASやローカルフォルダのコミックを、元のファイルを変更せずに整理して読めるコミックビューア＆ライブラリ。見開き表示、読書位置の保存、シリーズ管理に対応しています。',
     },
     hero: {
-      description: '保存先を汚さないコミックライブラリ',
-      heading: 'フォルダはそのまま。理想のコミックライブラリへ。',
-      desktopLines: [
-        'フォルダはそのまま。',
-        '理想のコミック',
-        'ライブラリへ。',
-      ],
-      mobileLines: [
-        'フォルダは',
-        'そのまま。',
-        '理想のコミック',
-        'ライブラリへ。',
-      ],
-      benefits: [
-        {
-          title: '今のフォルダをそのまま登録',
-          body: 'NASやローカルフォルダを、構成を変えずにOwlariaへ登録できます。',
-        },
-        {
-          title: 'フォルダは汚さない',
-          body: 'タグ・シリーズ・評価・表紙などはOwlariaの中で管理。ファイルやフォルダ構成を変えず、余計な管理ファイルも書き込みません。',
-        },
-      ],
+      kicker: 'Mac・iPhone向けコミックビューア',
+      heading: 'フォルダのまま、自分の本棚へ。',
+      lines: ['フォルダのまま、', '自分の本棚へ。'],
+      description:
+        'NASやローカルのコミックを、元のファイルを変えずに整理して読めます。',
       actions: {
+        get: '入手する',
+        start: '無料で始める',
+        tour: '使い方を見る',
         features: '機能を見る',
         purchases: 'プランを比較する',
       },
@@ -335,53 +283,19 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       },
     },
     features: {
-      eyebrow: 'フォルダから読書まで',
-      heading: 'フォルダはそのまま。整理も、読み方も、思いどおりに。',
-      desktopLines: [
-        'フォルダはそのまま。',
-        '整理も、読み方も、',
-        '思いどおりに。',
-      ],
-      mobileLines: [
-        'フォルダは',
-        'そのまま。',
-        '整理も、読み方も、',
-        '思いどおりに。',
-      ],
-      items: [
-        {
-          title: 'フォルダをそのまま登録',
-          body: '複数のSMB NASやローカルフォルダを、ファイルの移動や名前変更なしでひとつのライブラリにまとめられます。',
-        },
-        {
-          title: '原本に触れずに整理',
-          body: 'タイトル、タグ、シリーズ、評価、表紙などの整理情報はOwlariaの中だけに保存。元のファイルとフォルダ構成を保てます。',
-        },
-      ],
-      reader: {
-        title: 'コミックに合わせて読み方を選択',
-        body: '作品やその日の読み方に合わせて、表示スタイルをいつでも切り替えられます。',
-        modes: [
-          {
-            title: '作品に合わせた読書方向',
-            options: ['右から左', '左から右', '縦スクロール'],
-          },
-          {
-            title: 'ページの表示方法',
-            options: ['単ページ', '見開き'],
-          },
-          {
-            title: '連続スクロール表示',
-            options: ['連続スクロール'],
-          },
-        ],
-      },
+      eyebrow: '整理する',
+      heading: '別々の場所にある巻も、ひとつのシリーズに。',
+      body: '複数のドライブやSMB共有のフォルダをひとつのライブラリに。タグ、評価、表紙、シリーズはOwlariaの中で管理し、元のフォルダ構成を保ちます。',
+      seriesAlt: 'Mac版Owlariaでシリーズの各巻を並べた画面',
     },
     screenshotShowcase: {
       eyebrow: '実際のアプリ画面',
       heading: '読むときは、作品だけに集中。',
       body: '単ページも見開きも、作品に合わせて心地よく表示できます。',
-      placeholderLabel: 'macOS版Owlariaビューアで表示したコミックの見開き',
+      reading: '読書画面',
+      controls: '操作画面',
+      controlsAlt: 'Mac版Owlariaの見開きに操作パネルを表示した画面',
+      cleanAlt: 'macOS版Owlariaビューアで表示したコミックの見開き',
     },
     compatibility: {
       eyebrow: '対応形式',
@@ -429,21 +343,33 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       ],
     },
     platforms: {
-      eyebrow: 'プラットフォームを選ぶ',
-      heading: 'Macにも、iPhoneにも。Owlariaを。',
-      desktopLines: ['Macにも、iPhoneにも。', 'Owlariaを。'],
-      mobileLines: ['Macにも、', 'iPhoneにも。', 'Owlariaを。'],
-      body: 'MacとiPhoneで、基本無料から。',
+      heading: 'Owlariaを入手',
+      pendingHeading: '対応端末',
+      included: 'すべての機能を使えます。',
       heroFreeNote: '無料：1ライブラリ・100冊まで',
-      freeNote: 'すべての機能を1ライブラリ・100冊まで無料で利用できます。',
-      purchaseNote:
-        'Owlaria Plusは、ライブラリ数と冊数の上限を解除するOSごとの買い切りです。価格はアプリ内のApp Store表示をご確認ください。',
+      freeNote: '1ライブラリ・100冊まで無料',
+      deviceLabel: 'ダウンロードする端末',
+      purchaseNote: [
+        'Owlaria PlusはOSごとの買い切りです。',
+        'ライブラリ数と冊数の上限を解除できます。',
+        '価格はアプリ内のApp Store表示をご確認ください。',
+      ],
       comingSoon: '近日公開',
       futureLabel: '今後登場予定',
       futurePlatforms: ['Windows', 'Android'],
       labels: {
-        macos: { name: 'Owlaria for Mac', detail: 'Mac App Store' },
-        ios: { name: 'Owlaria for iPhone', detail: 'App Store' },
+        macos: {
+          name: 'Owlaria for Mac',
+          device: 'Mac',
+          detail: 'Mac App Store',
+          download: 'Mac版OwlariaをMac App Storeからダウンロード',
+        },
+        ios: {
+          name: 'Owlaria for iPhone',
+          device: 'iPhone',
+          detail: 'App Store',
+          download: 'iPhone版OwlariaをApp Storeからダウンロード',
+        },
       },
     },
   },
