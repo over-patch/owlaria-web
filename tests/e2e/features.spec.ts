@@ -1,11 +1,55 @@
 import { expect, test } from '@playwright/test';
 
+const availableSite = 'http://127.0.0.1:4323';
+
+test('the feature hero glow fades out above the chapter navigation', async ({
+  page,
+}) => {
+  const width = 664;
+  await page.setViewportSize({ width, height: 853 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/ja/features/');
+  await page.evaluate(() => document.fonts.ready);
+  const navigation = page.locator('.feature-jump-nav');
+  await navigation.evaluate((element) => {
+    window.scrollTo(
+      0,
+      window.scrollY + element.getBoundingClientRect().top - 300,
+    );
+  });
+  const seam = Math.round(
+    await navigation.evaluate((element) => element.getBoundingClientRect().top),
+  );
+  const strip = await page.screenshot({
+    clip: { x: width / 2 - 3, y: seam - 2, width: 6, height: 4 },
+    scale: 'css',
+  });
+  const maxChannelChange = await page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const top = context.getImageData(2, 0, 1, 1).data;
+    const bottom = context.getImageData(2, 3, 1, 1).data;
+    return Math.max(
+      ...[0, 1, 2].map((index) => Math.abs(top[index]! - bottom[index]!)),
+    );
+  }, strip.toString('base64'));
+  expect(maxChannelChange).toBeLessThanOrEqual(3);
+});
+
 for (const locale of [
   {
     path: '/features/',
-    heading: 'Keep your folders. Organize and read your way.',
-    desktopLines: ['Keep your folders.', 'Organize and read your way.'],
-    mobileLines: ['Keep your folders.', 'Organize and read', 'your way.'],
+    heading: 'Find it. Group it. Get reading.',
+    desktopLines: ['Find it. Group it.', 'Get reading.'],
+    mobileLines: ['Find it. Group it.', 'Get reading.'],
+    previewAlt: 'Comics in Owlaria',
+    start: 'Start for free',
     sourcesHeading: 'Connect your folders. Keep your storage clean.',
     viewerLabel: 'Comic viewer',
     navigationLabels: [
@@ -31,7 +75,7 @@ for (const locale of [
     implementationBackedFeatures: [
       'Read metadata from file names',
       'Build series from folders',
-      'Zoom in naturally',
+      'Zoom and spreads',
     ],
     language: '日本語',
     languageHref: '/ja/features/',
@@ -48,17 +92,11 @@ for (const locale of [
   },
   {
     path: '/ja/features/',
-    heading: 'フォルダはそのまま。整理も、読み方も、思いどおりに。',
-    desktopLines: [
-      'フォルダはそのまま。',
-      '整理も、読み方も、',
-      '思いどおりに。',
-    ],
-    mobileLines: [
-      'フォルダはそのまま。',
-      '整理も、読み方も、',
-      '思いどおりに。',
-    ],
+    heading: '探す。まとめる。じっくり読む。',
+    desktopLines: ['探す。まとめる。', 'じっくり読む。'],
+    mobileLines: ['探す。まとめる。', 'じっくり読む。'],
+    previewAlt: 'Owlariaでコミックを表示した画面',
+    start: '無料で始める',
     sourcesHeading: 'フォルダを統合。元のフォルダは汚さない。',
     viewerLabel: 'コミックビューア',
     navigationLabels: [
@@ -84,7 +122,7 @@ for (const locale of [
     implementationBackedFeatures: [
       'ファイル名から情報を取り込む',
       'フォルダ単位でシリーズ化',
-      '細部まで、自然に拡大',
+      '拡大と見開き',
     ],
     language: 'English',
     languageHref: '/features/',
@@ -151,6 +189,42 @@ for (const locale of [
     }
   });
 
+  test(`${locale.path} shows a real product screen and start action on the first screen`, async ({
+    page,
+  }) => {
+    for (const { viewport, imageName } of [
+      {
+        viewport: { width: 1440, height: 900 },
+        imageName: 'owlaria-viewer-macos-clean.webp',
+      },
+      {
+        viewport: { width: 390, height: 844 },
+        imageName: 'owlaria-library-ios.webp',
+      },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(`${availableSite}${locale.path}`);
+      const hero = page.locator('.features-hero');
+      const preview = hero.getByRole('img', { name: locale.previewAlt });
+      await expect(preview).toBeInViewport({ ratio: 0.8 });
+      expect(
+        await preview.evaluate(async (image: HTMLImageElement) => {
+          await image.decode();
+          return new URL(image.currentSrc).pathname;
+        }),
+      ).toBe(`/screenshots/${imageName}`);
+      const start = hero.getByRole('link', { name: locale.start });
+      await expect(start).toBeInViewport({ ratio: 1 });
+      await expect(start).toHaveAttribute('href', '#get');
+    }
+    await page
+      .locator('.features-hero')
+      .getByRole('link', { name: locale.start })
+      .press('Enter');
+    await expect(page).toHaveURL(`${availableSite}${locale.path}#get`);
+    await expect(page.locator('#get')).toBeFocused();
+  });
+
   test(`${locale.path} presents value-led feature stories`, async ({
     page,
   }) => {
@@ -159,6 +233,9 @@ for (const locale of [
     const heading = page.getByRole('heading', { level: 1 });
     await expect(heading).toHaveAccessibleName(locale.heading);
     await expect(page.locator('.feature-hero-highlights')).toHaveCount(0);
+    await expect(
+      page.locator('.features-hero').getByRole('link', { name: locale.start }),
+    ).toHaveCount(0);
     await expect(
       heading.locator('[data-headline-variant="desktop"] > span'),
     ).toHaveText(locale.desktopLines);
@@ -251,6 +328,9 @@ for (const locale of [
       `Screenshot frames use an excessive corner radius: ${JSON.stringify(screenshotFrameRadii)}`,
     ).toBe(true);
     await expect(page.locator('.feature-reader-mode-group')).toHaveCount(3);
+    await expect(page.locator('#viewer .feature-story-grid > li')).toHaveCount(
+      3,
+    );
     await expect(page.locator('.feature-reader-mode-visual')).toHaveCount(0);
     const platformBadge = page
       .locator('.feature-story-grid .feature-platform-badges li')
@@ -340,7 +420,7 @@ for (const locale of [
       page.locator('.feature-card-heading').filter({
         has: page.locator('.feature-card-icon'),
       }),
-    ).toHaveCount(14);
+    ).toHaveCount(17);
     const temporaryViewer = page.locator('#viewer .feature-temporary-viewer');
     await expect(temporaryViewer).toBeVisible();
     await expect(
@@ -441,7 +521,7 @@ test('feature stories remain usable without JavaScript', async ({
 
   await expect(
     page.getByRole('heading', {
-      name: 'Keep your folders. Organize and read your way.',
+      name: 'Find it. Group it. Get reading.',
     }),
   ).toBeVisible();
   const viewerLink = page.getByRole('link', { name: 'Viewer', exact: true });
@@ -661,20 +741,6 @@ test('feature page is responsive without overlap or horizontal overflow', async 
         `${pathname} hero lines did not fit at ${viewport.width}px: ${JSON.stringify(heroLineMetrics)}`,
       ).toBe(true);
 
-      if (viewport.width === 1075) {
-        const heroVisuals = await page
-          .locator('.features-hero')
-          .evaluate((hero) => ({
-            overflow: getComputedStyle(hero).overflow,
-            backgroundImage: getComputedStyle(hero, '::before').backgroundImage,
-            maskImage: getComputedStyle(hero, '::before').maskImage,
-          }));
-        expect(heroVisuals.overflow).toBe('visible');
-        expect(heroVisuals.backgroundImage).toContain('85, 124, 255');
-        expect(heroVisuals.backgroundImage).not.toContain('166, 108, 255');
-        expect(heroVisuals.maskImage).toBe('none');
-      }
-
       const jumpColumns = await page
         .locator('.feature-jump-nav ul')
         .evaluate(
@@ -696,22 +762,14 @@ test('feature page is responsive without overlap or horizontal overflow', async 
       expect(sourceCardColumns).toBe(viewport.width <= 768 ? 1 : 2);
 
       if (viewport.width === 390) {
-        const heroBox = await page.locator('.features-hero').boundingBox();
         const heroHeadingBox = await page
           .locator('.features-hero h1')
           .boundingBox();
-        expect(heroBox).not.toBeNull();
         expect(heroHeadingBox).not.toBeNull();
-        expect(heroBox!.x).toBe(0);
-        expect(heroBox!.width).toBe(viewport.width);
         expect(heroHeadingBox!.x).toBeGreaterThanOrEqual(20);
         expect(
           viewport.width - (heroHeadingBox!.x + heroHeadingBox!.width),
         ).toBeGreaterThanOrEqual(20);
-        const heroGlowMask = await page
-          .locator('.features-hero')
-          .evaluate((hero) => getComputedStyle(hero, '::before').maskImage);
-        expect(heroGlowMask).toContain('linear-gradient');
         await expect(
           page.locator('.feature-archive-formats .feature-format-badges'),
         ).toHaveCSS('display', 'flex');

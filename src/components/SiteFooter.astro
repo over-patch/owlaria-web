@@ -14,7 +14,7 @@ const copy = siteCopy[locale];
 const targetLocale = alternateLocale(locale);
 const localeHref = localePath(targetLocale, pathname);
 const hasStoreBadge =
-  (pathname === '/' || pathname === '/plans/') &&
+  (pathname === '/' || pathname === '/features/' || pathname === '/plans/') &&
   platformsFor(locale).some(({ storeUrl }) => storeUrl);
 const currentYear = new Date().getUTCFullYear();
 ---

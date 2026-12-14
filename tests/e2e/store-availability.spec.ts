@@ -61,7 +61,7 @@ for (const { prefix, pending, storefront, start } of [
     page,
   }) => {
     const appStoreUrl = `https://apps.apple.com/${storefront}/app/owlaria/id6789928563`;
-    for (const route of ['', '/plans']) {
+    for (const route of ['', '/features', '/plans']) {
       const html = await readFile(`dist${prefix}${route}/index.html`, 'utf8');
       await page.setContent(html, { waitUntil: 'domcontentloaded' });
 
@@ -92,6 +92,14 @@ for (const { prefix, pending, storefront, start } of [
       await expect(card.getByRole('link')).toHaveCount(0);
       await expect(card.locator('img')).toHaveCount(0);
     }
+
+    await page.goto(`${prefix}/features/`);
+    const currentRelease = page.locator('.feature-platform-current');
+    await expect(
+      currentRelease.getByText(pending, { exact: true }),
+    ).toHaveCount(2);
+    await expect(currentRelease.getByRole('link')).toHaveCount(0);
+    await expect(currentRelease.getByRole('radiogroup')).toHaveCount(0);
   });
 
   for (const width of [320, 515, 852, 1440]) {
@@ -99,7 +107,7 @@ for (const { prefix, pending, storefront, start } of [
       page,
     }) => {
       await page.setViewportSize({ width, height: 853 });
-      for (const route of ['', '/plans']) {
+      for (const route of ['', '/features', '/plans']) {
         await page.goto(`${availableSite}${prefix}${route}/`);
         await page.evaluate(() => document.fonts.ready);
         await expect(
@@ -125,6 +133,11 @@ for (const { prefix, pending, storefront, start } of [
           const cards = (await section.getByRole('radiogroup').boundingBox())!;
           expect(free.y + free.height).toBeLessThan(cards.y);
         }
+        if (route === '/features') {
+          const currentRelease = page.locator('.feature-platform-current');
+          await expect(currentRelease.getByRole('heading')).toHaveCount(0);
+          await expect(currentRelease.getByRole('radiogroup')).toBeVisible();
+        }
         const id = width <= 768 ? 'ios' : 'macos';
         const card = page.getByTestId(`platform-${id}`);
         const badge = card.locator('img');
@@ -141,7 +154,7 @@ for (const { prefix, pending, storefront, start } of [
         const box = (await badge.boundingBox())!;
         const edge = (await card.boundingBox())!;
         const title = (await (
-          route
+          route === '/plans'
             ? card.getByRole('heading')
             : page.locator('#get').getByRole('radiogroup')
         ).boundingBox())!;
@@ -181,26 +194,30 @@ for (const { prefix, pending, storefront, start } of [
       viewport: { width: 515, height: 853 },
     });
     try {
-      await page.goto(`${availableSite}${prefix}/#get`);
-      const panel = page.locator('#get');
-      const badge = panel.getByRole('link');
-      const center = async () => {
-        const box = (await badge.boundingBox())!;
-        return [box.x + box.width / 2, box.y + box.height / 2];
-      };
-      await panel.getByRole('radio', { name: 'Mac' }).focus();
-      const origin = await center();
-      for (const { device, href } of [...platforms].reverse()) {
-        await page.keyboard.press(
-          device === 'iPhone' ? 'ArrowRight' : 'ArrowLeft',
-        );
-        await expect(panel.getByRole('radio', { name: device })).toBeChecked();
-        await expect(badge).toHaveCount(1);
-        await expect(badge).toHaveAttribute('href', href);
-        // The two SVG aspect ratios round to different subpixels.
-        const [x, y] = await center();
-        expect(x).toBeCloseTo(origin[0]!, 1);
-        expect(y).toBeCloseTo(origin[1]!, 1);
+      for (const route of ['', '/features']) {
+        await page.goto(`${availableSite}${prefix}${route}/#get`);
+        const panel = page.locator('#get .store-picker');
+        const badge = panel.getByRole('link');
+        const center = async () => {
+          const box = (await badge.boundingBox())!;
+          return [box.x + box.width / 2, box.y + box.height / 2];
+        };
+        await panel.getByRole('radio', { name: 'Mac' }).focus();
+        const origin = await center();
+        for (const { device, href } of [...platforms].reverse()) {
+          await page.keyboard.press(
+            device === 'iPhone' ? 'ArrowRight' : 'ArrowLeft',
+          );
+          await expect(
+            panel.getByRole('radio', { name: device }),
+          ).toBeChecked();
+          await expect(badge).toHaveCount(1);
+          await expect(badge).toHaveAttribute('href', href);
+          // The two SVG aspect ratios round to different subpixels.
+          const [x, y] = await center();
+          expect(x).toBeCloseTo(origin[0]!, 1);
+          expect(y).toBeCloseTo(origin[1]!, 1);
+        }
       }
     } finally {
       await page.close();

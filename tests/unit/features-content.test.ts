@@ -52,13 +52,10 @@ describe('feature page content', () => {
 
   it('leads with the product value established on the landing page', () => {
     expect(featurePageCopy.ja.hero.heading).toBe(
-      'フォルダはそのまま。整理も、読み方も、思いどおりに。',
+      '探す。まとめる。じっくり読む。',
     );
-    expect(featurePageCopy.ja.hero.mobileLines).toEqual([
-      'フォルダはそのまま。',
-      '整理も、読み方も、',
-      '思いどおりに。',
-    ]);
+    expect(featurePageCopy.ja.hero.body).toContain('元のファイルはそのまま');
+    expect(featurePageCopy.en.hero.body).toContain('Keep your files in place');
     expect('highlights' in featurePageCopy.ja.hero).toBe(false);
   });
 
@@ -252,21 +249,40 @@ describe('feature page content', () => {
       title: '読書方向',
       values: ['右から左', '左から右', '縦スクロール'],
     });
-    expect(englishViewer?.items[0]).toEqual({
-      title: 'Smooth streaming, less waiting',
-      body: 'Start remote ZIP, CBZ, and PDF books without waiting for a full copy.',
-    });
-    expect(japaneseViewer?.items[0]).toEqual({
-      title: 'ストリーミング処理でストレスなし',
-      body: 'リモートのZIP・CBZ・PDFは、本全体を待たずに読み始められます。',
-    });
-    expect(englishViewer?.items[1]?.title).toBe('Cache and offline copies');
-    expect(japaneseViewer?.items[1]?.title).toBe('キャッシュとオフライン保存');
-    expect(japaneseViewer?.items[3]).toEqual({
-      title: '見開きを自然に表示',
-      body: '表紙を単ページ、横長画像を一枚で表示し、見開きの配置を調整できます。',
-    });
-    expect(japaneseViewer?.items.at(-1)?.title).toBe('次のページを先読み');
+    expect(englishViewer?.items).toMatchObject([
+      {
+        title: 'Load and save',
+        body: expect.stringContaining('ZIP, CBZ, and PDF'),
+        detail: expect.stringContaining('cache size'),
+      },
+      {
+        title: 'Zoom and spreads',
+        body: expect.stringContaining('magnifier and full-screen'),
+        detail: expect.stringContaining('covers and wide images'),
+      },
+      {
+        title: 'Navigate and prefetch',
+        body: expect.stringContaining('previous or next volume'),
+        detail: expect.stringContaining('reading direction'),
+      },
+    ]);
+    expect(japaneseViewer?.items).toMatchObject([
+      {
+        title: '読み込みと保存',
+        body: expect.stringContaining('ZIP・CBZ・PDF'),
+        detail: expect.stringContaining('オフライン用に保存'),
+      },
+      {
+        title: '拡大と見開き',
+        body: expect.stringContaining('iPhoneはピンチ'),
+        detail: expect.stringContaining('表紙や横長画像'),
+      },
+      {
+        title: 'ページ移動と先読み',
+        body: expect.stringContaining('前後の巻'),
+        detail: expect.stringContaining('読む方向にページを先読み'),
+      },
+    ]);
   });
 
   it('separates organization, library state, statistics, and settings', () => {
@@ -416,10 +432,9 @@ describe('Japanese feature guidance matches the English conditions', () => {
     const viewer = featurePageCopy.ja.sections.find(
       ({ id }) => id === 'viewer',
     );
-    const spreads = viewer?.items.find(
-      ({ title }) => title === '見開きを自然に表示',
-    );
-    expect(spreads?.body).toContain('見開きの配置を調整');
-    expect(spreads?.body).not.toContain('自動判別');
+    const spreads = viewer?.items.find(({ title }) => title === '拡大と見開き');
+    expect(spreads?.body).toContain('Macは拡大鏡と全画面');
+    expect(spreads?.detail).toContain('見開きの配置を調整');
+    expect(spreads?.detail).not.toContain('自動判別');
   });
 });
