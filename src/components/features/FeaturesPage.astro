@@ -1,12 +1,12 @@
 ---
-import { ArrowDown } from '@lucide/astro';
 import { featurePageCopy } from '../../content/features';
-import { platformsFor } from '../../content/home';
+import { homeCopy, platformsFor } from '../../content/home';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HeadlineLines from '../HeadlineLines.astro';
 import PhraseText from '../PhraseText.astro';
 import SemanticPhraseText from '../SemanticPhraseText.astro';
+import StorePlatformSelector from '../home/StorePlatformSelector.astro';
 import FeatureGlyph from './FeatureGlyph.astro';
 import FeaturePlatformBadges from './FeaturePlatformBadges.astro';
 
@@ -18,11 +18,22 @@ const { locale } = Astro.props;
 const copy = featurePageCopy[locale];
 const platforms = platformsFor(locale);
 const hasStoreLinks = platforms.some(({ storeUrl }) => storeUrl);
+const homeHref = localePath(locale, '/');
+const startLabel = homeCopy[locale].hero.actions.start;
+const featureNavigationIcons = {
+  sources: 'sourceFolder',
+  organize: 'search',
+  library: 'series',
+  viewer: 'pages',
+  statistics: 'chart',
+  settings: 'sliders',
+} as const;
 const readerModeIcons = ['direction', 'pages', 'scroll'];
 const temporaryViewerIcons = ['finder', 'drop', 'history'];
 const featureCardIcons = {
   organize: ['search', 'filename', 'tracking', 'explorer'],
   library: ['series', 'folder', 'cover', 'lock', 'history'],
+  viewer: ['server', 'pages', 'tracking'],
   statistics: ['chart', 'history', 'tag'],
   settings: ['sliders', 'keyboard'],
 } as const;
@@ -35,13 +46,40 @@ const featureCardIcons = {
   description={copy.metadata.description}
 >
   <header class="features-hero shell">
-    <h1 aria-label={copy.hero.heading}>
-      <HeadlineLines
-        desktopLines={copy.hero.desktopLines}
-        mobileLines={copy.hero.mobileLines}
-      />
-    </h1>
-    <p class="feature-hero-body">{copy.hero.body}</p>
+    <div class="feature-hero-copy">
+      <h1 aria-label={copy.hero.heading}>
+        <HeadlineLines
+          desktopLines={copy.hero.desktopLines}
+          mobileLines={copy.hero.mobileLines}
+        />
+      </h1>
+      <p class="feature-hero-body">{copy.hero.body}</p>
+      {
+        hasStoreLinks && (
+          <a class="primary-link" href="#get">
+            {startLabel}
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+    <figure class="feature-hero-preview">
+      <picture>
+        <source
+          media="(max-width: 36rem)"
+          srcset="/screenshots/owlaria-library-ios.webp"
+          width="603"
+          height="1311"
+        />
+        <img
+          src="/screenshots/owlaria-viewer-macos-clean.webp"
+          width="1600"
+          height="1077"
+          alt={copy.hero.previewAlt}
+          fetchpriority="high"
+        />
+      </picture>
+    </figure>
   </header>
 
   <nav class="feature-jump-nav shell" aria-label={copy.navigationLabel}>
@@ -50,8 +88,8 @@ const featureCardIcons = {
         copy.sections.map((section) => (
           <li>
             <a href={`#${section.id}`}>
+              <FeatureGlyph name={featureNavigationIcons[section.id]} />
               {section.label}
-              <ArrowDown aria-hidden="true" />
             </a>
           </li>
         ))
@@ -74,6 +112,7 @@ const featureCardIcons = {
         >
           <div class="feature-story-layout">
             <header class="feature-story-heading">
+              <p class="eyebrow">{section.label}</p>
               <h2 id={`${section.id}-heading`} aria-label={section.heading}>
                 <HeadlineLines
                   desktopLines={section.desktopLines}
@@ -81,10 +120,7 @@ const featureCardIcons = {
                 />
               </h2>
               <p class="feature-story-body">{section.body}</p>
-              <div class="feature-story-meta">
-                <p>{section.label}</p>
-                <FeaturePlatformBadges {locale} platforms={section.platforms} />
-              </div>
+              <FeaturePlatformBadges {locale} platforms={section.platforms} />
             </header>
 
             {section.visual === 'sources' && (
@@ -155,6 +191,46 @@ const featureCardIcons = {
               </figure>
             )}
           </div>
+
+          <ul class="feature-story-grid">
+            {section.items.map((item, index) => (
+              <li>
+                <div class="feature-card-heading">
+                  {section.id in featureCardIcons && (
+                    <FeatureGlyph
+                      name={
+                        featureCardIcons[
+                          section.id as keyof typeof featureCardIcons
+                        ][index]
+                      }
+                      className="feature-card-icon"
+                    />
+                  )}
+                  <h3>
+                    {item.titlePhrases ? (
+                      <SemanticPhraseText
+                        phrases={item.titlePhrases}
+                        separator={locale === 'en' ? ' ' : ''}
+                      />
+                    ) : (
+                      item.title
+                    )}
+                  </h3>
+                </div>
+                {item.detail ? (
+                  <div class="feature-card-copy">
+                    <p>{item.body}</p>
+                    <p>{item.detail}</p>
+                  </div>
+                ) : (
+                  <p>{item.body}</p>
+                )}
+                {item.platforms && (
+                  <FeaturePlatformBadges {locale} platforms={item.platforms} />
+                )}
+              </li>
+            ))}
+          </ul>
 
           {section.modeGroups && (
             <div class="feature-reader-modes">
@@ -253,39 +329,6 @@ const featureCardIcons = {
               </ul>
             </section>
           )}
-
-          <ul class="feature-story-grid">
-            {section.items.map((item, index) => (
-              <li>
-                <div class="feature-card-heading">
-                  {section.id in featureCardIcons && (
-                    <FeatureGlyph
-                      name={
-                        featureCardIcons[
-                          section.id as keyof typeof featureCardIcons
-                        ][index]
-                      }
-                      className="feature-card-icon"
-                    />
-                  )}
-                  <h3>
-                    {item.titlePhrases ? (
-                      <SemanticPhraseText
-                        phrases={item.titlePhrases}
-                        separator={locale === 'en' ? ' ' : ''}
-                      />
-                    ) : (
-                      item.title
-                    )}
-                  </h3>
-                </div>
-                <p>{item.body}</p>
-                {item.platforms && (
-                  <FeaturePlatformBadges {locale} platforms={item.platforms} />
-                )}
-              </li>
-            ))}
-          </ul>
         </section>
       ))
     }
@@ -355,6 +398,8 @@ const featureCardIcons = {
   </section>
 
   <section
+    id="get"
+    tabindex="-1"
     class="feature-platform-section shell"
     aria-labelledby="platform-heading"
   >
@@ -367,22 +412,24 @@ const featureCardIcons = {
             : copy.availability.heading}
         />
       </h2>
-      <p>{copy.availability.body}</p>
     </header>
     <div class="feature-platform-groups">
-      <section>
-        <h3>{copy.availability.currentLabel}</h3>
-        <ul>
-          {
-            platforms.map(({ id, storeUrl }) => (
-              <li>
-                <strong>{copy.availability.currentPlatforms[id]}</strong>
-                {!storeUrl && <span>{copy.availability.comingSoon}</span>}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+      <div class="feature-platform-current">
+        {
+          hasStoreLinks ? (
+            <StorePlatformSelector {locale} {platforms} />
+          ) : (
+            <ul>
+              {platforms.map(({ id }) => (
+                <li>
+                  <strong>{copy.availability.currentPlatforms[id]}</strong>
+                  <span>{copy.availability.comingSoon}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
       <section class="feature-platform-future">
         <h3>{copy.availability.futureLabel}</h3>
         <ul>
@@ -390,7 +437,6 @@ const featureCardIcons = {
             copy.availability.futurePlatforms.map((platform) => (
               <li>
                 <strong>{platform}</strong>
-                <span>{copy.availability.futureLabel}</span>
               </li>
             ))
           }
@@ -405,13 +451,16 @@ const featureCardIcons = {
       class="feature-platform-actions"
       aria-label={copy.availability.eyebrow}
     >
-      <a class="primary-link" href={localePath(locale, '/plans/')}>
+      <a
+        class={hasStoreLinks ? 'secondary-link' : 'primary-link'}
+        href={localePath(locale, '/plans/')}
+      >
         {copy.availability.actions.purchases}<span aria-hidden="true">→</span>
       </a>
       <a class="secondary-link" href={localePath(locale, '/releases/')}>
         {copy.availability.actions.releases}<span aria-hidden="true">→</span>
       </a>
-      <a class="secondary-link" href={localePath(locale, '/')}>
+      <a class="secondary-link" href={homeHref}>
         {copy.availability.actions.overview}<span aria-hidden="true">→</span>
       </a>
     </nav>

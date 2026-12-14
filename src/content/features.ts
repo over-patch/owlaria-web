@@ -9,6 +9,7 @@ type FeatureItem = {
   title: string;
   titlePhrases?: string[];
   body: string;
+  detail?: string;
   platforms?: FeaturePlatform[];
 };
 
@@ -61,6 +62,7 @@ export type FeaturePageCopy = {
     desktopLines: string[];
     mobileLines: string[];
     body: string;
+    previewAlt: string;
   };
   navigationLabel: string;
   sections: FeatureSection[];
@@ -92,8 +94,6 @@ export type FeaturePageCopy = {
   availability: {
     eyebrow: string;
     heading: string;
-    body: string;
-    currentLabel: string;
     currentPlatforms: Record<PlatformId, string>;
     availableHeading: string;
     futureLabel: string;
@@ -135,10 +135,11 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         'Organize and read comics from NAS and local folders without modifying your source files. Explore search, series management, two-page spreads, and saved reading positions in Owlaria.',
     },
     hero: {
-      heading: 'Keep your folders. Organize and read your way.',
-      desktopLines: ['Keep your folders.', 'Organize and read your way.'],
-      mobileLines: ['Keep your folders.', 'Organize and read', 'your way.'],
-      body: 'One library for NAS and local folders, without changing your storage.',
+      heading: 'Find it. Group it. Get reading.',
+      desktopLines: ['Find it. Group it.', 'Get reading.'],
+      mobileLines: ['Find it. Group it.', 'Get reading.'],
+      body: 'Bring your NAS and local comics into one library. Keep your files in place and pick up where you left off.',
+      previewAlt: 'Comics in Owlaria',
     },
     navigationLabel: 'Feature stories',
     sections: [
@@ -292,28 +293,22 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         },
         items: [
           {
-            title: 'Smooth streaming, less waiting',
-            body: 'Start remote ZIP, CBZ, and PDF books without waiting for a full copy.',
+            title: 'Load and save',
+            body: 'Start remote ZIP, CBZ, and PDF comics before the full file downloads.',
+            detail:
+              'Set the cache size and save selected comics for offline reading.',
           },
           {
-            title: 'Cache and offline copies',
-            body: 'Control cache size and save selected comics for offline reading.',
+            title: 'Zoom and spreads',
+            body: 'Pinch to zoom on iPhone or use a trackpad on Mac. Mac also has a magnifier and full-screen mode.',
+            detail:
+              'Show covers and wide images as single pages and adjust the spread alignment.',
           },
           {
-            title: 'Zoom in naturally',
-            body: 'Pinch on iPhone or use a Mac trackpad. Mac also supports a zoom lens and fullscreen.',
-          },
-          {
-            title: 'Natural spreads',
-            body: 'Keep covers single, show wide images as one page, and adjust spread alignment.',
-          },
-          {
-            title: 'Fast navigation',
-            body: 'Jump with the scrubber or thumbnails, then move to the previous or next book.',
-          },
-          {
-            title: 'Prefetch the next pages',
-            body: 'Prefetch pages in the reading direction while keeping controls responsive.',
+            title: 'Navigate and prefetch',
+            body: 'Jump with the scrubber or thumbnails, or go to the previous or next volume.',
+            detail:
+              'Pages load ahead in your reading direction while the controls stay responsive.',
           },
         ],
       },
@@ -394,8 +389,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       eyebrow: 'Platforms & pricing',
       heading: 'Coming to Mac and iPhone, free to try.',
       availableHeading: 'Get started with Owlaria for free.',
-      body: 'First on Mac and iPhone, with Windows and Android planned.',
-      currentLabel: 'First release',
       currentPlatforms: { macos: 'Mac', ios: 'iPhone' },
       futureLabel: 'Planned',
       futurePlatforms: ['Windows', 'Android'],
@@ -417,18 +410,11 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         'NASやローカルフォルダのコミックを、元のファイルを変更せずに整理・閲覧。検索、シリーズ管理、見開き表示、読書位置の保存など、Owlariaの機能を紹介します。',
     },
     hero: {
-      heading: 'フォルダはそのまま。整理も、読み方も、思いどおりに。',
-      desktopLines: [
-        'フォルダはそのまま。',
-        '整理も、読み方も、',
-        '思いどおりに。',
-      ],
-      mobileLines: [
-        'フォルダはそのまま。',
-        '整理も、読み方も、',
-        '思いどおりに。',
-      ],
-      body: 'NASやローカルフォルダをひとつに。保存先を変えずに整理・閲覧できます。',
+      heading: '探す。まとめる。じっくり読む。',
+      desktopLines: ['探す。まとめる。', 'じっくり読む。'],
+      mobileLines: ['探す。まとめる。', 'じっくり読む。'],
+      body: 'NASやローカルのコミックをひとつの本棚へ。元のファイルはそのまま、整理して前回の続きから読めます。',
+      previewAlt: 'Owlariaでコミックを表示した画面',
     },
     navigationLabel: '機能カテゴリー',
     sections: [
@@ -574,28 +560,21 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
         },
         items: [
           {
-            title: 'ストリーミング処理でストレスなし',
-            body: 'リモートのZIP・CBZ・PDFは、本全体を待たずに読み始められます。',
+            title: '読み込みと保存',
+            body: 'リモートのZIP・CBZ・PDFは、ダウンロード完了を待たずに読めます。',
+            detail:
+              'キャッシュ容量を調整し、選んだコミックをオフライン用に保存できます。',
           },
           {
-            title: 'キャッシュとオフライン保存',
-            body: 'キャッシュ容量を管理し、選んだコミックをオフライン読書用に保存できます。',
+            title: '拡大と見開き',
+            body: 'iPhoneはピンチ、Macはトラックパッドで拡大。Macは拡大鏡と全画面に対応。',
+            detail:
+              '表紙や横長画像を一枚で表示し、見開きの配置を調整できます。',
           },
           {
-            title: '細部まで、自然に拡大',
-            body: 'iPhoneはピンチ、Macはトラックパッドで拡大。Macは拡大鏡・全画面にも対応。',
-          },
-          {
-            title: '見開きを自然に表示',
-            body: '表紙を単ページ、横長画像を一枚で表示し、見開きの配置を調整できます。',
-          },
-          {
-            title: 'すばやいページ移動',
-            body: 'スライダーやサムネイルから移動し、前後の巻へ進めます。',
-          },
-          {
-            title: '次のページを先読み',
-            body: '読む方向のページを先読みし、操作の軽さを保ちます。',
+            title: 'ページ移動と先読み',
+            body: 'スライダーやサムネイルでページを移動し、前後の巻へ切り替えられます。',
+            detail: '読む方向にページを先読みし、操作の軽さを保ちます。',
           },
         ],
       },
@@ -674,8 +653,6 @@ export const featurePageCopy: Record<Locale, FeaturePageCopy> = {
       eyebrow: '対応環境・料金',
       heading: 'MacとiPhoneに、無料で登場予定。',
       availableHeading: 'Owlariaを無料ではじめよう。',
-      body: 'まずはMacとiPhoneから。WindowsとAndroidも登場予定です。',
-      currentLabel: '初回リリース',
       currentPlatforms: { macos: 'Mac', ios: 'iPhone' },
       futureLabel: '登場予定',
       futurePlatforms: ['Windows', 'Android'],
