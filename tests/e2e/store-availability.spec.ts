@@ -100,6 +100,12 @@ for (const { prefix, pending, storefront, start } of [
     ).toHaveCount(2);
     await expect(currentRelease.getByRole('link')).toHaveCount(0);
     await expect(currentRelease.getByRole('radiogroup')).toHaveCount(0);
+
+    await page.goto(`${prefix}/plans/`);
+    const plans = page.locator('#get');
+    await expect(plans.getByText(pending, { exact: true })).toHaveCount(2);
+    await expect(plans.getByRole('link')).toHaveCount(0);
+    await expect(plans.getByRole('radiogroup')).toHaveCount(0);
   });
 
   for (const width of [320, 515, 852, 1440]) {
@@ -153,11 +159,10 @@ for (const { prefix, pending, storefront, start } of [
         await badge.scrollIntoViewIfNeeded();
         const box = (await badge.boundingBox())!;
         const edge = (await card.boundingBox())!;
-        const title = (await (
-          route === '/plans'
-            ? card.getByRole('heading')
-            : page.locator('#get').getByRole('radiogroup')
-        ).boundingBox())!;
+        const title = (await page
+          .locator('#get')
+          .getByRole('radiogroup')
+          .boundingBox())!;
         expect(box.height).toBeGreaterThanOrEqual(40);
         expect(
           Math.abs(box.width - (box.height * image.width) / image.height),
@@ -194,7 +199,7 @@ for (const { prefix, pending, storefront, start } of [
       viewport: { width: 515, height: 853 },
     });
     try {
-      for (const route of ['', '/features']) {
+      for (const route of ['', '/features', '/plans']) {
         await page.goto(`${availableSite}${prefix}${route}/#get`);
         const panel = page.locator('#get .store-picker');
         const badge = panel.getByRole('link');
@@ -312,7 +317,9 @@ for (const { prefix, pending, storefront, start } of [
 
       if (width === 1440) {
         await page.goto(`${availableSite}${prefix}/plans/`);
+        const group = page.locator('#get').getByRole('radiogroup');
         for (const { id, label, href, device } of platforms) {
+          await group.getByRole('radio', { name: device, exact: true }).check();
           await expect(
             page.getByTestId(`platform-${id}`).getByRole('link', {
               name: badgeLabel(device, label),
