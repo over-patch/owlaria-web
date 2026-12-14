@@ -1,14 +1,19 @@
 ---
-import { plansCopy } from '../../content/plans';
 import { platformsFor } from '../../content/home';
+import { plansCopy } from '../../content/plans';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PlatformCard from '../home/PlatformCard.astro';
+import StorePlatformSelector from '../home/StorePlatformSelector.astro';
+
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
 const copy = plansCopy[locale];
+const platforms = platformsFor(locale);
+const hasStoreLinks = platforms.some(({ storeUrl }) => storeUrl);
 ---
 
 <SiteLayout
@@ -18,81 +23,87 @@ const copy = plansCopy[locale];
   description={copy.metadata.description}
 >
   <div class="plans-page shell">
-    <header class="plans-intro">
-      <h1>{copy.title}</h1>
-      <p class="plans-promise">{copy.heading}</p>
-      <p class="plans-description">{copy.intro}</p>
-    </header>
-    <div class="comparison-surface">
-      <table role="table" aria-describedby="comparison-note">
-        <caption class="visually-hidden">{copy.table.caption}</caption>
-        <thead role="rowgroup">
-          <tr role="row">
-            <th scope="col" role="columnheader" class="comparison-label"
-              >{copy.table.item}</th
-            >
+    <section class="plans-overview" aria-labelledby="plans-heading">
+      <header class="plans-intro">
+        <p class="eyebrow">{copy.title}</p>
+        <h1
+          id="plans-heading"
+          aria-label={copy.heading.join(locale === 'ja' ? '' : ' ')}
+        >
+          {copy.heading.map((line) => <span>{line}</span>)}
+        </h1>
+        <p class="plans-description">{copy.intro}</p>
+      </header>
+      <div class="comparison-surface" id="comparison">
+        <table aria-describedby="comparison-note">
+          <caption class="visually-hidden">{copy.table.caption}</caption>
+          <colgroup>
+            <col class="comparison-item-column" />
+            <col />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="visually-hidden">{copy.table.item}</span>
+              </th>
+              <th scope="col">{copy.table.plans.free}</th>
+              <th scope="col">{copy.table.plans.plus}</th>
+            </tr>
+          </thead>
+          <tbody>
             {
-              (['free', 'plus'] as const).map((plan) => (
-                <th
-                  scope="col"
-                  role="columnheader"
-                  class={`plan-header plan-header--${plan}`}
-                  aria-label={copy.summaries[plan].name}
-                >
-                  <div class="plan-summary">
-                    <span class="plan-name">{copy.summaries[plan].name}</span>
-                    <p class="plan-audience">{copy.summaries[plan].audience}</p>
-                    <p class="plan-price">{copy.summaries[plan].price}</p>
-                    <p class="plan-detail">{copy.summaries[plan].detail}</p>
-                    <a
-                      class="plan-action"
-                      href={
-                        plan === 'free'
-                          ? '#availability-title'
-                          : '#conditions-title'
-                      }
-                    >
-                      {copy.summaries[plan].action}
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </th>
+              copy.table.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.free}</td>
+                  <td>{row.plus}</td>
+                </tr>
               ))
             }
-          </tr>
-        </thead>
-        <tbody role="rowgroup"
-          >{
-            copy.table.rows.map((row) => (
-              <tr role="row">
-                <>
-                  <th scope="row" role="rowheader">
-                    {row.label}
-                  </th>
-                  <td role="cell">{row.free}</td>
-                  <td role="cell">{row.plus}</td>
-                </>
-              </tr>
-            ))
-          }</tbody
-        >
-      </table>
-    </div>
-    <p class="comparison-note" id="comparison-note">{copy.table.note}</p>
-    <section class="plans-features" aria-labelledby="included-features-title">
-      <h2 id="included-features-title">{copy.features.title}</h2>
-      <ul class="features-list">
-        {copy.features.items.map((item) => <li>{item}</li>)}
-      </ul>
-      <p class="features-more">{copy.features.more}</p>
-      <a
-        class="secondary-link features-link"
-        href={localePath(locale, '/features/')}
-      >
-        {copy.features.action}<span aria-hidden="true">→</span>
-      </a>
+          </tbody>
+        </table>
+        <p class="comparison-note" id="comparison-note">
+          {copy.table.note.map((line) => <span>{line}</span>)}
+        </p>
+      </div>
+      <div class="plans-actions">
+        <a class="primary-link" href="#availability-title">
+          {hasStoreLinks ? copy.actions.start : copy.actions.availability}
+        </a>
+        <a class="plans-text-link" href="#conditions-title">
+          {copy.actions.conditions}
+        </a>
+      </div>
     </section>
-    <section class="plan-conditions" aria-labelledby="conditions-title">
+
+    <section
+      class="plans-availability"
+      id="get"
+      tabindex="-1"
+      aria-labelledby="availability-title"
+    >
+      <h2 id="availability-title" tabindex="-1">
+        {hasStoreLinks ? copy.availabilityTitle : copy.pendingAvailabilityTitle}
+      </h2>
+      {
+        hasStoreLinks ? (
+          <StorePlatformSelector {locale} {platforms} />
+        ) : (
+          <div class="platform-grid">
+            {platforms.map((platform) => (
+              <PlatformCard {platform} {locale} />
+            ))}
+          </div>
+        )
+      }
+    </section>
+
+    <section
+      class="plan-conditions"
+      id="purchase"
+      aria-labelledby="conditions-title"
+    >
       <h2 id="conditions-title" tabindex="-1">{copy.conditionsTitle}</h2>
       <div class="conditions-grid">
         {
@@ -105,368 +116,327 @@ const copy = plansCopy[locale];
         }
       </div>
     </section>
-    <section class="plans-availability" aria-labelledby="availability-title">
-      <h2 id="availability-title" tabindex="-1">{copy.availabilityTitle}</h2>
-      <p>{copy.availabilityBody}</p>
-      <div class="platform-grid">
-        {
-          platformsFor(locale).map((platform) => (
-            <PlatformCard {platform} {locale} />
-          ))
-        }
-      </div>
-    </section>
     <aside class="plans-support" aria-labelledby="plans-support-title">
       <div>
-        <h2 id="plans-support-title">{copy.supportTitle}</h2><p>
-          {copy.supportBody}
-        </p>
+        <h2 id="plans-support-title">{copy.supportTitle}</h2>
+        <p>{copy.supportBody}</p>
       </div>
-      <a class="secondary-link" href={localePath(locale, '/support/purchases/')}
-        >{copy.supportAction}<span aria-hidden="true">→</span></a
+      <a
+        class="plans-text-link"
+        href={localePath(locale, '/support/purchases/')}
       >
+        {copy.supportAction}
+      </a>
     </aside>
+    <p class="plans-features">
+      <a
+        class="plans-text-link"
+        id="included-features-title"
+        href={localePath(locale, '/features/')}
+      >
+        {copy.actions.features}
+      </a>
+    </p>
   </div>
 </SiteLayout>
+
 <style>
   .plans-page {
-    max-width: 64rem;
-    padding-block: var(--space-6) var(--section-gap);
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(2rem, 6.5vw, 5.25rem) var(--section-gap);
   }
+
+  .plans-page::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: min(44rem, 80vw);
+    background: radial-gradient(
+      ellipse 50% 47% at 64% 48%,
+      rgb(105 84 211 / 17%),
+      transparent
+    );
+    pointer-events: none;
+    content: '';
+  }
+
+  .plans-overview {
+    display: grid;
+    grid-template-areas: 'intro comparison' 'actions comparison';
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 4vw, 4.25rem);
+    align-items: center;
+  }
+
   .plans-intro {
-    max-width: 48rem;
-    margin-bottom: clamp(var(--space-5), 4vw, var(--space-6));
+    grid-area: intro;
+    align-self: end;
   }
+
+  .plans-intro .eyebrow {
+    margin: 0 0 0.85rem;
+  }
+
   h1 {
     margin: 0;
-    font-size: var(--text-xl);
-    line-height: 1.18;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.65rem, 3.6vw, 3.15rem);
+    line-height: 1.16;
+    letter-spacing: -0.046em;
   }
-  .plans-promise {
-    margin: var(--space-3) 0 var(--space-2);
-    font-size: clamp(1.15rem, 2vw, 1.5rem);
-    font-weight: 700;
-    text-wrap: balance;
-  }
-  .plans-description {
-    margin: 0;
-    max-width: 43rem;
-    color: var(--color-muted);
-  }
-  .comparison-surface {
-    border: 1px solid var(--color-surface-border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    background: var(--color-surface);
-  }
-  table,
-  thead,
-  tbody {
+
+  h1 span {
     display: block;
+  }
+
+  .plans-description {
+    max-width: 37ch;
+    margin: 1.15rem 0 0;
+    color: var(--color-muted);
+    font-size: clamp(0.96rem, 1.35vw, 1.16rem);
+    line-height: 1.72;
+  }
+
+  .comparison-surface {
+    grid-area: comparison;
+    padding-bottom: 1.15rem;
+    border: 1px solid rgb(157 169 239 / 23%);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(
+        ellipse 60% 80% at 100% 0%,
+        rgb(166 108 255 / 13%),
+        transparent 88%
+      ),
+      #0c1223;
+  }
+
+  table {
     width: 100%;
-  }
-  thead tr,
-  tbody tr {
-    display: grid;
-    grid-template-columns: 24% 38% 38%;
-  }
-  thead tr {
-    grid-template-rows: repeat(5, auto);
-  }
-  th,
-  td {
-    padding: var(--space-4);
-    vertical-align: middle;
-  }
-  .comparison-label,
-  tbody th {
-    width: auto;
-    color: var(--color-muted);
-    text-align: left;
-    font-size: var(--text-sm);
-    font-weight: 650;
-  }
-  .comparison-label {
-    grid-column: 1;
-    grid-row: 1 / span 5;
-    align-self: end;
-    padding-bottom: var(--space-5);
-  }
-  .plan-header {
-    display: grid;
-    grid-row: 1 / span 5;
-    grid-template-rows: subgrid;
-    padding: 0;
-    vertical-align: top;
-    border-top: 3px solid var(--color-muted);
-  }
-  .plan-header--plus {
-    border-color: var(--color-purple);
-  }
-  .plan-summary {
-    display: grid;
-    grid-row: 1 / -1;
-    grid-template-rows: subgrid;
-    padding: var(--space-5);
-    text-align: left;
-  }
-  .plan-name {
-    font-size: clamp(1.15rem, 2vw, 1.6rem);
-    font-weight: 750;
-    letter-spacing: -0.025em;
-  }
-  .plan-audience {
-    text-wrap: balance;
-    margin: var(--space-2) 0 var(--space-5);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    font-weight: 400;
-  }
-  .plan-price {
-    margin: 0;
-    font-size: clamp(1.75rem, 3vw, 2.65rem);
-    line-height: 1.2;
-    font-weight: 780;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-  .plan-detail {
-    margin: var(--space-2) 0 var(--space-4);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    line-height: 1.55;
-    font-weight: 400;
-  }
-  .plan-action {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.65rem 1rem;
-    border: 1px solid var(--color-surface-border);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-sm);
-    font-weight: 650;
-    text-decoration: none;
-    background: var(--color-navy-800);
-  }
-  .plan-action:hover {
-    background: color-mix(in srgb, var(--color-navy-800), var(--color-ink) 8%);
-  }
-  .plan-header--plus .plan-action {
-    color: var(--color-navy-950);
-    background: var(--color-action);
-    border-color: transparent;
-  }
-  .plan-header--plus .plan-action:hover {
-    background: color-mix(in srgb, var(--color-action), white 12%);
-  }
-  tbody tr {
-    border-top: 1px solid var(--color-surface-border);
-  }
-  td {
-    text-align: center;
-    font-weight: 600;
+    border-collapse: collapse;
+    table-layout: fixed;
     font-variant-numeric: tabular-nums;
   }
-  .plan-header--plus,
-  td:last-child {
-    background: color-mix(in srgb, var(--color-purple) 9%, transparent);
+
+  .comparison-item-column {
+    width: 31.5%;
   }
+
+  th,
+  td {
+    padding: clamp(0.75rem, 2.15vw, 1.5rem) 0.65rem;
+    text-align: center;
+    vertical-align: baseline;
+  }
+
+  thead th {
+    padding-bottom: var(--space-3);
+    font-size: clamp(0.97rem, 1.4vw, 1.2rem);
+    font-weight: 760;
+  }
+
+  tbody th {
+    padding-inline-start: clamp(1rem, 2.1vw, 1.55rem);
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-align: start;
+  }
+
+  td {
+    font-size: clamp(1.16rem, 1.7vw, 1.55rem);
+    font-weight: 720;
+    line-height: 1.27;
+  }
+
+  td:last-child {
+    color: #dfd0ff;
+  }
+
   .comparison-note {
-    margin: var(--space-3) 0 0;
+    margin: 0 var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgb(157 169 239 / 17%);
     color: var(--color-muted);
     font-size: var(--text-sm);
-    line-height: 1.8;
-    text-wrap: pretty;
+    line-height: 1.75;
+    text-align: center;
   }
+
+  .comparison-note span {
+    display: block;
+  }
+
+  .plans-actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) 1.15rem;
+    align-items: center;
+    align-self: start;
+  }
+
+  .plans-actions .primary-link {
+    min-height: 3rem;
+    margin: 0;
+  }
+
+  .plans-text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--color-action);
+    font-size: var(--text-sm);
+    font-weight: 670;
+    text-underline-offset: 0.25em;
+  }
+
   #conditions-title,
-  #availability-title {
+  #availability-title,
+  #comparison,
+  #included-features-title {
     scroll-margin-top: var(--space-5);
   }
+
   h2:target {
     color: var(--color-action);
   }
+
   h2 {
-    margin: 0 0 var(--space-4);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    line-height: 1.4;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+    margin: 0 0 var(--space-3);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.3;
+    letter-spacing: -0.035em;
   }
-  .plans-features,
-  .plan-conditions,
+
+  h3 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
   .plans-availability {
-    margin-top: var(--section-gap);
+    --store-picker-top: 0;
+    --store-picker-bottom: 0;
+
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(ellipse at 50% 0%, #26285383, transparent 75%), #0c1223;
+    text-align: center;
   }
-  .features-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3) var(--space-5);
-    margin: 0;
-    padding-left: 1.25rem;
-    font-size: var(--text-sm);
-    line-height: 1.8;
-  }
-  .features-list li {
-    padding-left: 0.25rem;
-  }
-  .features-list li::marker {
-    color: var(--color-action);
-  }
-  .features-more {
-    margin: var(--space-4) 0 0;
-    color: var(--color-muted);
-    font-size: var(--text-sm);
-    line-height: 1.8;
-  }
-  .features-link {
+
+  .plans-availability .platform-grid {
     margin-top: var(--space-4);
+    text-align: start;
   }
+
+  .plan-conditions {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
   .conditions-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-4) var(--space-7);
   }
-  .conditions-grid article {
-    border-top: 1px solid var(--color-surface-border);
-    padding-top: var(--space-4);
-  }
-  h3 {
-    margin: 0 0 var(--space-2);
-    font-size: 1.05rem;
-    line-height: 1.65;
-  }
+
   .conditions-grid p,
-  .plans-support p,
-  .plans-availability > p {
+  .plans-support p {
+    max-width: 60ch;
     margin: 0;
     color: var(--color-muted);
     font-size: var(--text-sm);
     line-height: 1.85;
   }
-  .plans-availability .platform-grid {
-    margin-top: var(--space-5);
-  }
+
   .plans-support {
-    margin-top: var(--space-6);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-surface-border);
     display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
     align-items: center;
-    gap: var(--space-5);
     justify-content: space-between;
+    margin-top: var(--space-6);
   }
+
   .plans-support h2 {
+    margin-bottom: var(--space-1);
     font-size: 1.15rem;
-    margin-bottom: var(--space-2);
   }
-  .plans-support a {
-    flex-shrink: 0;
-    font-size: var(--text-sm);
+
+  .plans-features {
+    margin: var(--space-4) 0 0;
   }
-  @media (min-width: 48.001rem) {
-    .plan-header--free,
-    tbody th + td {
-      border-left: 1px solid var(--color-surface-border);
+
+  @media (max-width: 53rem) {
+    .plans-overview {
+      grid-template-areas: 'intro' 'comparison' 'actions';
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .conditions-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
-  @media (max-width: 48rem) {
+
+  @media (max-width: 37rem) {
     .plans-page {
-      padding-top: var(--space-5);
+      padding-top: 1.55rem;
     }
+
+    .plans-intro .eyebrow {
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 7.65vw, 2.5rem);
+    }
+
+    .plans-description {
+      margin-top: 0.72rem;
+    }
+
+    .comparison-surface {
+      padding-bottom: 0.96rem;
+    }
+
     th,
     td {
-      padding: var(--space-3) 0.5rem;
-      font-size: var(--text-sm);
+      padding: 0.65rem 0.25rem;
     }
-    table,
-    thead,
-    tbody {
-      display: block;
+
+    thead th {
+      padding-top: 1.05rem;
+      font-size: clamp(0.82rem, 3.7vw, 0.97rem);
     }
-    thead tr,
-    tbody tr {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .comparison-label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      padding: 0;
-    }
-    .plan-header {
-      padding: 0;
-    }
-    .plan-header--free {
-      grid-column: 1;
-    }
-    .plan-header--plus {
-      grid-column: 2;
-    }
-    .plan-summary {
-      padding: var(--space-4) var(--space-3);
-    }
-    .plan-name {
-      font-size: 1.1rem;
-    }
-    .plan-price {
-      font-size: clamp(1.4rem, 6vw, 1.8rem);
-    }
-    .plan-audience,
-    .plan-detail {
-      font-size: 0.85rem;
-    }
-    .plan-action {
-      padding-inline: 0.75rem;
-      font-size: 0.8rem;
-    }
+
     tbody th {
-      grid-column: 1 / -1;
-      width: auto;
-      padding: var(--space-2) var(--space-3);
-      background: var(--color-navy-900);
+      padding-inline-start: 0.62rem;
+      font-size: clamp(0.75rem, 3.24vw, 0.81rem);
     }
-    tbody td {
-      padding: var(--space-2) var(--space-3) var(--space-3);
+
+    td {
+      font-size: clamp(1rem, 4.1vw, 1.16rem);
     }
-    tbody {
-      background:
-        linear-gradient(
-            var(--color-surface-border),
-            var(--color-surface-border)
-          )
-          center / 1px 100% no-repeat,
-        linear-gradient(
-          to right,
-          transparent 50%,
-          color-mix(in srgb, var(--color-purple) 9%, transparent) 50%
-        );
+
+    .comparison-note {
+      padding-top: 0.75rem;
     }
-    tbody td:last-child {
-      background: transparent;
+
+    .plans-actions {
+      gap: 0.55rem;
+      justify-content: space-between;
     }
-    .plan-header--plus {
-      box-shadow: inset 1px 0 var(--color-surface-border);
+
+    .plans-availability {
+      margin-top: 1.75rem;
+      padding: 1.15rem var(--space-3);
     }
-    .features-list,
-    .conditions-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-    .plans-support {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .plans-support a {
-      flex-shrink: 1;
+
+    .plans-availability h2 {
+      margin-bottom: 0.72rem;
     }
   }
 </style>
