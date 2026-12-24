@@ -1,0 +1,35 @@
+---
+import { homeCopy } from '../content/home';
+import type { Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const copy = homeCopy[Astro.props.locale].duo;
+---
+
+<figure class="duo-comparison">
+  <div class="duo-layouts" role="img" aria-labelledby="duo-unfolded duo-folded">
+    {
+      /* Show only the comic spread and its right page from the public viewer preview. */
+    }
+    <svg viewBox="160 40 1280 960" aria-hidden="true">
+      <image
+        href="/screenshots/owlaria-viewer-macos-clean.webp"
+        width="1600"
+        height="1077"
+      />
+    </svg>
+    <svg viewBox="800 40 640 960" aria-hidden="true">
+      <image
+        href="/screenshots/owlaria-viewer-macos-clean.webp"
+        width="1600"
+        height="1077"
+      />
+    </svg>
+    <span id="duo-unfolded">{copy.unfolded}</span>
+    <span id="duo-folded">{copy.folded}</span>
+  </div>
+  <figcaption>{copy.caption}</figcaption>
+</figure>

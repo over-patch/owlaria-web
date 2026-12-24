@@ -2,6 +2,7 @@
 import { homeCopy, platformsFor } from '../../content/home';
 import { localePath, type Locale } from '../../i18n/config';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import DuoComparison from '../DuoComparison.astro';
 import HeadlineLines from '../HeadlineLines.astro';
 import PlansTeaser from '../plans/PlansTeaser.astro';
 import SemanticPhraseText from '../SemanticPhraseText.astro';
@@ -165,6 +166,20 @@ const { actions, preview } = copy.hero;
         decoding="async"
       />
     </figure>
+  </section>
+
+  <section
+    id="duo"
+    class="duo-section shell"
+    aria-labelledby="duo-heading"
+    data-reveal
+  >
+    <div class="section-heading">
+      <p class="eyebrow">{copy.duo.eyebrow}</p>
+      <h2 id="duo-heading">{copy.duo.heading}</h2>
+      <p>{copy.duo.body}</p>
+    </div>
+    <DuoComparison {locale} />
   </section>
 
   <section
