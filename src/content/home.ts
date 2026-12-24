@@ -72,6 +72,14 @@ export type HomeCopy = {
     reading: string;
     controls: string;
   };
+  duo: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    unfolded: string;
+    folded: string;
+    caption: string;
+  };
   compatibility: {
     eyebrow: string;
     heading: string;
@@ -180,6 +188,14 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       controls: 'Reader controls',
       controlsAlt: 'A comic spread with viewer controls in Owlaria for Mac',
       cleanAlt: 'A comic spread in the Owlaria viewer on macOS',
+    },
+    duo: {
+      eyebrow: 'Automatic page layouts',
+      heading: 'Read on iPhone Duo.',
+      body: 'Owlaria can switch between a two-page spread and a single page as you unfold and fold your phone.',
+      unfolded: 'Unfold for a two-page spread',
+      folded: 'Fold for a single page',
+      caption: 'Illustration of the two layouts',
     },
     compatibility: {
       eyebrow: 'Compatibility',
@@ -296,6 +312,14 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       controls: '操作画面',
       controlsAlt: 'Mac版Owlariaの見開きに操作パネルを表示した画面',
       cleanAlt: 'macOS版Owlariaビューアで表示したコミックの見開き',
+    },
+    duo: {
+      eyebrow: '表示の自動切り替え',
+      heading: 'iPhone Duoに対応。',
+      body: '端末の開閉に合わせて、見開きと単ページを自動で切り替えられます。',
+      unfolded: '開くと見開き',
+      folded: '閉じると単ページ',
+      caption: '表示イメージ',
     },
     compatibility: {
       eyebrow: '対応形式',

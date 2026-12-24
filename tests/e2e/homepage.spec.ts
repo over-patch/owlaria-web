@@ -56,6 +56,37 @@ for (const locale of [
     comingSoon: '近日公開',
   },
 ] as const) {
+  test(`${locale.path} shows the iPhone Duo comparison only on the homepage`, async ({
+    page,
+  }) => {
+    await page.goto(`${locale.path}#duo`);
+    const section = page.getByRole('region', { name: /iPhone Duo/ });
+    await expect(section).toHaveAttribute('id', 'duo');
+    const comparisonName =
+      locale.path === '/'
+        ? /two-page spread.*single page/i
+        : /見開き.*単ページ/;
+    await expect(section.getByRole('heading', { level: 2 })).toBeInViewport();
+    await expect(
+      section.getByRole('img', { name: comparisonName }),
+    ).toBeInViewport();
+    await expect(section).toContainText(
+      locale.path === '/' ? 'Illustration of the two layouts' : '表示イメージ',
+    );
+    await expect(section).not.toContainText(
+      /continuous scroll|連続スクロール/i,
+    );
+    await expect(page.getByRole('link', { name: /iPhone Duo/ })).toHaveCount(0);
+
+    await page.goto(locale.featureHref);
+    await expect(page.getByRole('heading', { name: /iPhone Duo/ })).toHaveCount(
+      0,
+    );
+    await expect(page.getByRole('img', { name: comparisonName })).toHaveCount(
+      0,
+    );
+  });
+
   test(`${locale.path} presents the localized product value`, async ({
     page,
   }) => {
