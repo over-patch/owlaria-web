@@ -703,12 +703,21 @@ html[lang='ja'] .hero-copy h1 {
   height: auto;
 }
 .hero-preview-mobile {
-  position: absolute;
-  bottom: 0;
+  bottom: 3%;
   right: 0;
-  width: 22%;
+  width: 21%;
+  border-radius: 22% / 10.5%;
+}
+.hero-preview-duo {
+  bottom: 0;
+  right: 23%;
+  width: 25%;
+  border-radius: 16% / 11%;
+}
+.hero-preview-mobile,
+.hero-preview-duo {
+  position: absolute;
   border: 0.3rem solid #050711;
-  border-radius: min(2.6vw, 2rem);
   box-shadow:
     0 0 0 1px rgb(191 224 255 / 55%),
     0 1.25rem 3rem rgb(0 0 0 / 62%);
@@ -939,17 +948,23 @@ html[lang='ja'] .app-preview-section .section-heading h2 {
     display: none;
   }
   .hero-product-preview {
-    width: min(64vw, 16rem);
+    width: min(88vw, 26rem);
     padding: 0;
   }
   .hero-product-preview::before {
-    inset: -18% max(-42%, calc((min(64vw, 16rem) - 100vw) / 2));
+    inset: -18% max(-42%, calc((min(88vw, 26rem) - 100vw) / 2));
   }
   .hero-preview-mobile {
     position: relative;
-    width: 100%;
-    border-radius: 2.7rem;
-    border-width: 0.4rem;
+    margin-inline-start: auto;
+    width: 44%;
+    bottom: auto;
+  }
+  .hero-preview-duo {
+    left: 0;
+    right: auto;
+    width: 52%;
+    bottom: 6%;
   }
 }
 @media (max-width: 23rem) {

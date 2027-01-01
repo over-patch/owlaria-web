@@ -14,6 +14,11 @@ for (const path of ['/', '/ja/']) {
       await page.evaluate(() => document.fonts.ready);
       const action = page.locator('.hero-actions .primary-link');
       await expect(action).toBeInViewport({ ratio: 1 });
+      const duo = (await page.locator('.hero-preview-duo').boundingBox())!;
+      const phone = (await page.locator('.hero-preview-mobile').boundingBox())!;
+      expect(duo.x + duo.width).toBeLessThan(phone.x);
+      expect(duo.height).toBeGreaterThan(duo.width);
+      expect(duo.width).toBeGreaterThan(phone.width);
       const actionBox = await action.boundingBox();
       if (viewport.width === 390) {
         const plansAction = page.locator('.hero-actions .secondary-link');
@@ -89,7 +94,7 @@ for (const path of ['/', '/ja/', '/features/', '/ja/features/']) {
 }
 
 for (const width of [320, 390]) {
-  test(`the large iPhone preview leads into the Mac series view at ${width}px`, async ({
+  test(`the iPhone pair leads into the Mac series view at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -98,7 +103,12 @@ for (const width of [320, 390]) {
     await page.evaluate(() => document.fonts.ready);
     const phone = await page.locator('.hero-preview-mobile').boundingBox();
     await expect(page.locator('.hero-preview-desktop')).toBeHidden();
-    expect(phone!.width).toBeGreaterThanOrEqual(width * 0.6);
+    const duo = (await page.locator('.hero-preview-duo').boundingBox())!;
+    expect(duo.x).toBeGreaterThan(0);
+    expect(duo.x + duo.width).toBeLessThan(phone!.x);
+    expect(phone!.x + phone!.width).toBeLessThan(width);
+    expect(phone!.width).toBeGreaterThanOrEqual(width * 0.38);
+    expect(duo.width).toBeGreaterThanOrEqual(width * 0.45);
     const series = await page.locator('.shelf-series').boundingBox();
     expect(series!.y - (phone!.y + phone!.height)).toBeGreaterThanOrEqual(48);
     expect(series!.width).toBeGreaterThan(phone!.width);

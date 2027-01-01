@@ -41,6 +41,7 @@ export type HomeCopy = {
       label: string;
       desktopLabel: string;
       mobileLabel: string;
+      duoLabel: string;
     };
   };
   capabilities: {
@@ -172,6 +173,8 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         label: 'Owlaria product preview',
         desktopLabel: 'Mac library screenshot',
         mobileLabel: 'iPhone library screenshot',
+        duoLabel:
+          'Library on the iPhone Duo cover display in portrait orientation',
       },
     },
     features: {
@@ -296,6 +299,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         label: 'Owlariaのアプリ画面',
         desktopLabel: 'Mac版ライブラリ画面',
         mobileLabel: 'iPhone版ライブラリ画面',
+        duoLabel: 'iPhone Duoの外画面に縦向きで表示したライブラリ',
       },
     },
     features: {
