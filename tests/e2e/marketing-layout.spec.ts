@@ -16,7 +16,10 @@ for (const path of ['/', '/ja/']) {
       await expect(action).toBeInViewport({ ratio: 1 });
       const duo = (await page.locator('.hero-preview-duo').boundingBox())!;
       const phone = (await page.locator('.hero-preview-mobile').boundingBox())!;
-      expect(duo.x + duo.width).toBeLessThan(phone.x);
+      const overlap = duo.x + duo.width - phone.x;
+      expect(overlap).toBeGreaterThan(0);
+      expect(overlap).toBeLessThan(phone.width * 0.45);
+      expect(duo.y + duo.height).toBeGreaterThan(phone.y + phone.height);
       expect(duo.height).toBeGreaterThan(duo.width);
       expect(duo.width).toBeGreaterThan(phone.width);
       const actionBox = await action.boundingBox();
@@ -105,12 +108,12 @@ for (const width of [320, 390]) {
     await expect(page.locator('.hero-preview-desktop')).toBeHidden();
     const duo = (await page.locator('.hero-preview-duo').boundingBox())!;
     expect(duo.x).toBeGreaterThan(0);
-    expect(duo.x + duo.width).toBeLessThan(phone!.x);
+    expect(duo.x + duo.width).toBeLessThan(phone!.x + phone!.width * 0.45);
     expect(phone!.x + phone!.width).toBeLessThan(width);
     expect(phone!.width).toBeGreaterThanOrEqual(width * 0.38);
     expect(duo.width).toBeGreaterThanOrEqual(width * 0.45);
     const series = await page.locator('.shelf-series').boundingBox();
-    expect(series!.y - (phone!.y + phone!.height)).toBeGreaterThanOrEqual(48);
+    expect(series!.y - (duo.y + duo.height)).toBeGreaterThanOrEqual(48);
     expect(series!.width).toBeGreaterThan(phone!.width);
   });
 }
