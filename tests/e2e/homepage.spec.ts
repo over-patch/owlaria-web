@@ -17,7 +17,11 @@ for (const locale of [
     featureHref: '/features/',
     platformHeading: 'Supported devices',
     heroFreeNote: 'Free: 1 library · 100 books',
-    heroPreviewLabels: ['Mac library screenshot', 'iPhone library screenshot'],
+    heroPreviewLabels: [
+      'Mac library screenshot',
+      'iPhone library screenshot',
+      'Library on the iPhone Duo cover display in portrait orientation',
+    ],
     freeNote: 'Free for 1 library and up to 100 books',
     purchaseNote: [
       'Owlaria Plus is a one-time purchase per operating system.',
@@ -44,7 +48,11 @@ for (const locale of [
     featureHref: '/ja/features/',
     platformHeading: '対応端末',
     heroFreeNote: '無料：1ライブラリ・100冊まで',
-    heroPreviewLabels: ['Mac版ライブラリ画面', 'iPhone版ライブラリ画面'],
+    heroPreviewLabels: [
+      'Mac版ライブラリ画面',
+      'iPhone版ライブラリ画面',
+      'iPhone Duoの外画面に縦向きで表示したライブラリ',
+    ],
     freeNote: '1ライブラリ・100冊まで無料',
     purchaseNote: [
       'Owlaria PlusはOSごとの買い切りです。',
@@ -109,6 +117,12 @@ for (const locale of [
     await expect(
       heroPreview.locator('.hero-preview-mobile img'),
     ).toHaveAttribute('src', '/screenshots/owlaria-library-ios.webp');
+    const duoImage = heroPreview.locator('.hero-preview-duo img');
+    await expect(duoImage).toHaveAttribute(
+      'src',
+      `/screenshots/owlaria-library-duo-cover-${locale.path === '/' ? 'en' : 'ja'}.webp`,
+    );
+    await expect(duoImage).toHaveJSProperty('naturalWidth', 699);
     for (const action of locale.heroActions) {
       await expect(
         page.locator('.hero-actions').getByRole('link', { name: action.name }),

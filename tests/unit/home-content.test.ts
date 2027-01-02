@@ -63,11 +63,14 @@ describe('homepage content', () => {
       label: 'Owlaria product preview',
       desktopLabel: 'Mac library screenshot',
       mobileLabel: 'iPhone library screenshot',
+      duoLabel:
+        'Library on the iPhone Duo cover display in portrait orientation',
     });
     expect(homeCopy.ja.hero.preview).toEqual({
       label: 'Owlariaのアプリ画面',
       desktopLabel: 'Mac版ライブラリ画面',
       mobileLabel: 'iPhone版ライブラリ画面',
+      duoLabel: 'iPhone Duoの外画面に縦向きで表示したライブラリ',
     });
   });
 
