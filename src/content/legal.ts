@@ -50,6 +50,10 @@ const providerLinks = {
       href: 'https://policies.google.com/privacy?hl=en',
     },
     {
+      label: 'Country.is service information and FAQ',
+      href: 'https://country.is/',
+    },
+    {
       label: 'GitHub Privacy Statement',
       href: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
     },
@@ -66,6 +70,10 @@ const providerLinks = {
     {
       label: 'Googleプライバシーポリシー',
       href: 'https://policies.google.com/privacy?hl=ja',
+    },
+    {
+      label: 'Country.isのサービス概要とよくある質問（英語）',
+      href: 'https://country.is/',
     },
     {
       label: 'GitHubプライバシーステートメント',
@@ -85,7 +93,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
     effectiveLabel: 'Effective date',
     effectiveDate: 'August 15, 2026',
     updatedLabel: 'Last updated',
-    updatedDate: 'September 23, 2026',
+    updatedDate: 'January 2, 2027',
     contentsLabel: 'Privacy Policy contents',
     sections: [
       {
@@ -93,7 +101,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         title: '1. Scope',
         blocks: [
           paragraph(
-            'This Privacy Policy explains how overpatch, a jointly operated group that provides Owlaria (“we,” “us,” or “our”), handles information in the Owlaria application and the official Owlaria website.',
+            'This Privacy Policy explains how overpatch, a jointly operated group that provides Owlaria (“we,” “us,” or “our”), handles information in the Owlaria application and the official Owlaria website. Website analytics apply only to visits to owlaria.overpatch.dev. They do not measure what you read or do in the app. Section 5 explains when analytics starts and section 9 explains how to turn it off.',
           ),
           paragraph(
             'Information independently collected and controlled by Apple, RevenueCat, Google, GitHub, or another third party is also subject to that provider’s privacy policy.',
@@ -102,13 +110,13 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
       },
       {
         id: 'basic-handling',
-        title: '2. Owlaria’s basic data handling',
+        title: '2. App data and problem reports',
         blocks: [
           paragraph(
             'Owlaria manages and displays books stored in local folders, SMB shares, and other data sources selected by the user. Book and library content, file paths, reading information, and data-source credentials are generally processed on the user’s device or directly with a data source selected by the user and are not uploaded to our servers.',
           ),
           paragraph(
-            'We receive and store information that a user voluntarily enters in a problem report. Do not enter personal information, file paths, book or library names or content, raw logs, receipts, transaction IDs, or credentials in the free-text field.',
+            'We receive and store information that you voluntarily submit in a problem report from the app or the website. Do not enter personal information, file paths, book or library names or content, raw logs, receipts, transaction IDs, or credentials in the free-text field.',
           ),
         ],
       },
@@ -182,7 +190,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
               'On a first visit to the English homepage, the website reads the preferred browser languages. If Japanese is the first supported language and no language preference is stored, the browser redirects to the Japanese homepage. This check runs in the browser, and we do not store the full language list for this feature.',
             ),
             paragraph(
-              'We do not store or associate IP addresses with a problem-report record or Support ID, and we do not use them for advertising, profiling, tracking, or product analytics.',
+              'We do not store IP addresses with problem reports or link them to Support IDs. We do not use IP addresses from problem reports for advertising, profiling, tracking, or product analytics. Section 5 describes separate connections for website analytics.',
             ),
           ),
         ],
@@ -197,6 +205,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
             'Receive, deduplicate, classify, and investigate problem reports',
             'Investigate defects, crashes, performance issues, and billing problems',
             'Improve Owlaria’s quality, stability, safety, and features',
+            'Determine whether to ask for permission to analyze website visits and improve how visitors find information and reach the App Store',
             'Prevent, detect, and respond to abuse and security incidents',
             'Comply with legal obligations and establish, exercise, or defend legal rights',
           ),
@@ -209,14 +218,38 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         id: 'analytics',
         title: '5. Analytics, advertising, and tracking',
         blocks: [
-          paragraph(
-            'For the initial release, neither Owlaria nor the official website uses our own product analytics, web analytics, advertising SDKs, advertising cookies, or cross-site tracking. We do not collect sessions, screen navigation, feature usage, reading or viewing history, or our own visitor identifier.',
+          subsection(
+            '5.1 Owlaria app',
+            paragraph(
+              'We do not use Google Analytics, Country.is, advertising SDKs, or our own product analytics in the app. We do not collect app sessions, screen navigation, feature usage, or reading history for analytics. Purchases, Apple diagnostics, and reports you submit are described in section 3.',
+            ),
           ),
-          paragraph(
-            'The official website uses a first-party functional cookie named owlaria_locale to remember an explicit language choice or an automatic browser-language redirect to Japanese. It stores only en or ja for up to one year and is not used for analytics, advertising, profiling, or tracking.',
+          subsection(
+            '5.2 Website analytics by region',
+            paragraph(
+              'When website analytics is enabled, we honor your saved choice first. If you have allowed or declined analytics, we skip the country check. If you decline, we do not load the Google tag.',
+            ),
+            paragraph(
+              'If you have no saved choice, the website contacts Country.is through your browser before asking for permission to use analytics. Country.is receives your IP address, browser information, and the site origin (protocol and domain) to estimate the country of your connection. The request omits cookies and the referring page URL. We do not save the IP address or country returned by this check. It does not select the language of the site.',
+            ),
+            paragraph(
+              'For connections identified as coming from Japan, analytics starts automatically without a banner. This does not count as permission for future visits. For other countries, or if we cannot determine the country or read your saved choice, we wait for your permission before loading the Google tag. We do not send earlier clicks or page views to Google.',
+            ),
           ),
-          paragraph(
-            'If we introduce any of these practices, we will update this Policy and any required consent or Store disclosure before implementation.',
+          subsection(
+            '5.3 What the website measures',
+            paragraph(
+              'We use Google Analytics 4 (GA4) and first-party cookies to measure visits, page views, and clicks on download buttons and App Store links. We count each visit (session) with an App Store click once, even if you click several times. A click does not tell us whether the app was downloaded.',
+            ),
+            paragraph(
+              'Google receives the page path and title, site language, link position, destination platform (iOS or Mac), cookie and session identifiers, and browser and device information. Google also receives your IP address when your browser connects. We exclude URL queries, fragments, referring URLs, and problem report contents from analytics. We do not use advertising cookies or link website activity to your app purchases or reading history.',
+            ),
+          ),
+          subsection(
+            '5.4 Website language preference',
+            paragraph(
+              'The official website uses a first-party functional cookie named owlaria_locale to remember an explicit language choice or an automatic browser-language redirect to Japanese. It stores only en or ja for up to one year and is not used for analytics, advertising, profiling, or tracking.',
+            ),
           ),
         ],
       },
@@ -228,6 +261,8 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
             'Apple: App Store purchases, restores, refunds and revocations, and Apple diagnostics',
             'RevenueCat: Owlaria Plus purchase status and entitlement management',
             'Google / Firebase: receiving, storing, securing, and managing problem reports',
+            'Country.is — estimating the country of your connection to determine whether to ask for analytics permission',
+            'Google Analytics 4 — measuring visits and clicks on the official website',
             'GitHub: private development-issue handoff and official website hosting through GitHub Pages',
           ),
           paragraph(
@@ -250,6 +285,12 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         title: '8. Retention and deletion',
         blocks: [
           paragraph(
+            'The website stores your explicit choice in local storage in this browser until you change it or clear site data. If storage is unavailable, your choice applies only to the current page. Analytics cookies expire after up to one year and may be renewed on visits.',
+          ),
+          paragraph(
+            'For the official website, we set the GA4 retention period for both user-level and event-level data to 14 months. New activity does not reset the retention period for user data. Standard aggregate reports may remain available for longer.',
+          ),
+          paragraph(
             'We do not set a fixed retention period or automatic deletion schedule for problem reports, diagnostics, and related intake and management information. We may retain them for a long period while reasonably needed to review and investigate reports, improve quality, identify recurring problems, prevent abuse, respond to legal obligations, or establish, exercise, or defend legal rights.',
           ),
           paragraph(
@@ -265,6 +306,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         title: '9. User choices and requests',
         blocks: [
           list(
+            'When website analytics is enabled, open Analytics settings in the footer to change your choice. Select Decline to stop measurement and clear our analytics cookies in this browser. This does not delete data already sent to Google. All site features remain available.',
             'For each problem report, users can review diagnostics and choose whether to include them',
             'Users can submit a category and problem description without diagnostics',
             'Sharing of Apple diagnostics can be managed through settings provided by Apple',
@@ -326,7 +368,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
     effectiveLabel: '施行日',
     effectiveDate: '2026年8月15日',
     updatedLabel: '最終更新日',
-    updatedDate: '2026年9月23日',
+    updatedDate: '2027年1月2日',
     contentsLabel: 'プライバシーポリシーの目次',
     sections: [
       {
@@ -334,7 +376,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         title: '1. 適用範囲',
         blocks: [
           paragraph(
-            '本プライバシーポリシーは、Owlariaを提供する共同運営団体overpatch（以下「当方」）が、OwlariaアプリおよびOwlaria公式Webサイトで取り扱う情報について説明します。',
+            '本プライバシーポリシーは、Owlariaを提供する共同運営団体overpatch（以下「当方」）が、OwlariaアプリおよびOwlaria公式Webサイトで取り扱う情報について説明します。アクセス解析の対象は公式Webサイト（owlaria.overpatch.dev）への訪問に限ります。アプリ内で読んだ本や操作内容は対象に含みません。解析を開始する条件は第5条、停止方法は第9条をご覧ください。',
           ),
           paragraph(
             'Apple、RevenueCat、Google、GitHubその他の第三者が独自に取得・管理する情報には、各事業者のプライバシーポリシーも適用されます。',
@@ -343,13 +385,13 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
       },
       {
         id: 'basic-handling',
-        title: '2. Owlariaの基本的なデータ取扱い',
+        title: '2. アプリのデータと問題報告',
         blocks: [
           paragraph(
             'Owlariaは、ユーザーが指定したローカルフォルダやSMB等のデータソースにある書籍を管理・閲覧するアプリです。書籍やライブラリの内容、ファイルパス、閲覧情報、データソースの認証情報は、原則としてユーザーの端末または指定したデータソースとの間で処理され、当方のサーバーへアップロードされません。',
           ),
           paragraph(
-            '問題報告の自由記述欄へユーザーが任意に入力した情報は、当方が受領・保存します。個人情報、ファイルパス、書籍やライブラリの名称・内容、生ログ、レシート、取引ID、認証情報を入力しないでください。',
+            'アプリまたは公式Webサイトからユーザーが任意に送信した問題報告の内容は、当方が受領・保存します。個人情報、ファイルパス、書籍やライブラリの名称・内容、生ログ、レシート、取引ID、認証情報を入力しないでください。',
           ),
         ],
       },
@@ -423,7 +465,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
               '英語トップページへの初回アクセス時に、Webサイトはブラウザの優先言語を読み取ります。対応言語のうち日本語が最初で、言語設定が保存されていない場合、ブラウザ内で日本語トップページへリダイレクトします。この判定はブラウザ内で行い、この機能のために優先言語の一覧を保存することはありません。',
             ),
             paragraph(
-              'IPアドレスを問題報告記録やSupport IDへ保存・関連付けず、広告、プロファイリング、追跡または製品の利用状況分析に利用しません。',
+              '当方はIPアドレスを問題報告の記録に保存したり、Support IDに関連付けたりしません。問題報告時のIPアドレスを広告、プロファイリング、追跡、製品の利用状況分析に利用しません。公式Webサイトのアクセス解析に伴う通信については第5条で説明します。',
             ),
           ),
         ],
@@ -438,6 +480,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
             '問題報告の受付、重複防止、分類および調査',
             '不具合、クラッシュ、パフォーマンスおよび課金問題の原因調査',
             'Owlariaの品質、安定性、安全性および機能の改善',
+            '公式Webサイトで解析の許可を求めるかどうかの判定と、情報の探しやすさやApp Storeへの導線の改善',
             '不正利用・セキュリティ上の問題の防止、検知および対応',
             '法令上の義務と権利の確立、行使または防御への対応',
           ),
@@ -450,14 +493,38 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         id: 'analytics',
         title: '5. 利用状況の分析、広告および追跡',
         blocks: [
-          paragraph(
-            '初回公開では、Owlariaと公式Webサイトに独自の製品利用状況分析、Webアクセス解析、広告SDK、広告Cookieまたはサイト間の追跡を導入しません。セッション、画面遷移、機能利用、読書・閲覧履歴、独自の訪問者識別子を収集しません。',
+          subsection(
+            '5.1 Owlariaアプリ',
+            paragraph(
+              'アプリにはGoogle アナリティクス、Country.is、広告SDKを導入していません。当方独自の製品利用状況分析も行いません。分析のためにアプリのセッション、画面遷移、機能の利用状況、読書履歴を収集することはありません。購入、Appleの診断情報、ユーザーが送信する問題報告については第3条で説明します。',
+            ),
           ),
-          paragraph(
-            '公式Webサイトは、明示的な言語選択またはブラウザの優先言語に基づく日本語ページへの自動リダイレクトを記憶するため、owlaria_localeというファーストパーティの機能Cookieを使用します。保存する値はenまたはjaのみで、最長1年間保持し、利用状況分析、広告、プロファイリングまたは追跡には使用しません。',
+          subsection(
+            '5.2 公式Webサイトの解析開始条件',
+            paragraph(
+              '公式Webサイトのアクセス解析機能が有効な場合、まずブラウザに保存された選択に従います。すでに許可または拒否している場合は国の判定を行いません。拒否している場合はGoogleタグを読み込みません。',
+            ),
+            paragraph(
+              '選択が保存されていない場合、解析の許可を求める前にブラウザがCountry.isに接続します。Country.isは接続元の国を推定するため、IPアドレス、ブラウザ情報、当サイトのオリジン（通信方式やドメイン）を受け取ります。この通信にCookieや参照元ページのURLは含めません。当方は判定結果の国や応答に含まれるIPアドレスを保存しません。この判定はサイトの表示言語には影響しません。',
+            ),
+            paragraph(
+              '日本からの接続と判定した場合、同意画面を表示せずに解析を開始します。この自動開始を次回以降の許可として記録することはありません。日本以外からの接続と判定した場合、国を判定できない場合、または保存された選択を読み取れない場合は、許可をいただくまでGoogleタグを読み込みません。解析開始前のクリックやページ閲覧をさかのぼってGoogleに送信することはありません。',
+            ),
           ),
-          paragraph(
-            '将来導入する場合は、実装前に本ポリシー、必要な同意およびストア表示を更新します。',
+          subsection(
+            '5.3 公式Webサイトで計測する内容',
+            paragraph(
+              'Google アナリティクス 4（GA4）とファーストパーティCookieを使い、サイトへの訪問、ページの閲覧、ダウンロードボタンやApp Storeリンクのクリックを計測します。1回の訪問（セッション）でApp Storeリンクを複数回クリックしても、リンクをクリックした訪問は1件と数えます。クリックだけではアプリがダウンロードされたかどうかはわかりません。',
+            ),
+            paragraph(
+              'Googleはページのパスとタイトル、表示言語、リンクの設置位置、リンク先のプラットフォーム（iOSまたはMac）、Cookieとセッションの識別子、ブラウザと端末の情報を受け取ります。接続時にはIPアドレスもGoogleに伝わります。URLのクエリやフラグメント、参照元URL、問題報告の内容は解析項目に含めません。広告Cookieは使用せず、サイトでの行動をアプリの購入情報や読書履歴と結び付けません。',
+            ),
+          ),
+          subsection(
+            '5.4 公式Webサイトの言語設定',
+            paragraph(
+              '公式Webサイトは、明示的な言語選択またはブラウザの優先言語に基づく日本語ページへの自動リダイレクトを記憶するため、owlaria_localeというファーストパーティの機能Cookieを使用します。保存する値はenまたはjaのみで、最長1年間保持し、利用状況分析、広告、プロファイリングまたは追跡には使用しません。',
+            ),
           ),
         ],
       },
@@ -469,6 +536,8 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
             'Apple: App Storeでの購入、購入の復元、返金・取消およびAppleの診断情報',
             'RevenueCat: Owlaria Plusの購入状態と利用権限の管理',
             'Google / Firebase: 問題報告の受付、保存、セキュリティおよび管理',
+            'Country.is — 接続元の国を推定し、公式Webサイトで解析の許可を求めるかどうかを判定',
+            'Google アナリティクス 4 — 公式Webサイトへの訪問とクリックの計測',
             'GitHub: 開発のための非公開GitHub Issueへの引き渡しとGitHub Pagesによる公式Webホスティング',
           ),
           paragraph(
@@ -491,6 +560,12 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         title: '8. 保存期間と削除',
         blocks: [
           paragraph(
+            '公式Webサイトで明示的に選んだ許可・拒否の設定は、変更するかサイトデータを消去するまで、そのブラウザのローカルストレージに保存します。保存できない場合、選択は現在のページでのみ有効です。解析用Cookieの有効期間は最長1年で、訪問時に更新される場合があります。',
+          ),
+          paragraph(
+            '公式Webサイトで使用するGA4では、ユーザー単位とイベント単位のデータの保存期間をいずれも14か月に設定しています。再訪などの新たな操作があっても、ユーザーデータの保存期間は延長されません。標準の集計レポートはそれより長く利用できる場合があります。',
+          ),
+          paragraph(
             '問題報告、診断情報、受付・管理情報には固定の保存期間や自動削除を設定しません。報告の確認・調査、品質改善、再発傾向の確認、不正利用防止、法的義務、権利の確立・行使・防御等のため合理的に必要な間、長期間保存する場合があります。',
           ),
           paragraph(
@@ -506,6 +581,7 @@ export const privacyPolicyCopy: Record<Locale, LegalDocumentCopy> = {
         title: '9. ユーザーの選択と請求',
         blocks: [
           list(
+            '公式Webサイトの解析機能が有効な場合、フッターの「アクセス解析の設定」から選択を変更できます。「拒否する」を選ぶと、このブラウザでの計測を停止し、当サイトの解析用Cookieを削除します。すでにGoogleに送信したデータは削除されません。拒否してもサイトのすべての機能を利用できます。',
             '問題報告ごとに診断情報を確認し、含めるか選択できます',
             '診断情報を含めずカテゴリーと問題の説明だけでも送信できます',
             'Appleの診断情報の共有はAppleが提供する設定から管理できます',

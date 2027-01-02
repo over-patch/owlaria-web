@@ -1,4 +1,5 @@
 ---
+import AnalyticsChoice from './AnalyticsChoice.astro';
 import { platformsFor } from '../content/home';
 import { plansCopy } from '../content/plans';
 import { siteCopy } from '../content/site';
@@ -69,6 +70,7 @@ const currentYear = new Date().getUTCFullYear();
           <li>
             <a href={localePath(locale, '/terms/')}>{copy.footer.terms}</a>
           </li>
+          <li hidden id="analytics-controls"><AnalyticsChoice {locale} /></li>
         </ul>
       </section>
     </div>

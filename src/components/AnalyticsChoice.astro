@@ -1,0 +1,113 @@
+---
+import { analyticsCopy } from '../content/analytics';
+import { siteCopy } from '../content/site';
+import { localePath, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = analyticsCopy[locale];
+const id = import.meta.env.PROD ? process.env.OWLARIA_GA4_ID?.trim() : '';
+---
+
+<button
+  type="button"
+  id="analytics-settings"
+  aria-controls="analytics-choice"
+  data-measurement={id ?? ''}>{copy.settings}</button
+>
+<section
+  hidden
+  id="analytics-choice"
+  aria-labelledby="analytics-title"
+  data-nosnippet
+>
+  <strong id="analytics-title">
+    <span data-opt-in>{copy.title}</span>
+    <span data-automatic>{copy.automaticTitle}</span>
+  </strong>
+  <p>
+    <span data-opt-in>{copy.description}</span>
+    <span data-automatic>{copy.automaticDescription}</span>
+    <a href={localePath(locale, '/privacy/')}
+      >{siteCopy[locale].footer.privacy}</a
+    >
+  </p>
+  <div>
+    <button type="button" data-choice="no">{copy.decline}</button>
+    <button type="button" data-choice="keep" data-automatic>{copy.keep}</button>
+    <button type="button" data-choice="yes" data-opt-in>{copy.accept}</button>
+  </div>
+</section>
+<script>
+  import { initAnalytics } from '../scripts/analytics';
+  initAnalytics();
+</script>
+<style>
+  #analytics-choice:not([data-japan]) [data-automatic],
+  #analytics-choice[data-japan] [data-opt-in] {
+    display: none;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  #analytics-settings {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+  #analytics-settings:hover {
+    color: var(--color-ink);
+  }
+  #analytics-choice {
+    position: fixed;
+    z-index: 100;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    right: 1rem;
+    width: min(27rem, 100vw - 2rem);
+    max-height: 85dvh;
+    overflow: auto;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #435277;
+    color: var(--color-ink);
+    background: var(--color-navy-900);
+    box-shadow: 0 12px 48px #0008;
+    text-align: left;
+    font-size: 1rem;
+  }
+  #analytics-choice p {
+    margin: 0.5rem 0 1rem;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+  #analytics-choice a {
+    margin-inline-start: 0.35em;
+    white-space: nowrap;
+    color: var(--color-action);
+    text-decoration: underline;
+  }
+  div {
+    display: flex;
+    gap: 0.75rem;
+  }
+  div button {
+    flex: 1;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--color-navy-800);
+    border: 1px solid var(--color-action);
+    color: var(--color-action);
+    font-weight: 650;
+  }
+  div button[aria-pressed='true'],
+  div button:hover {
+    background: var(--color-action);
+    color: var(--color-navy-950);
+  }
+</style>

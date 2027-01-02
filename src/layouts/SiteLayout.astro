@@ -58,6 +58,7 @@ const browserLocaleRedirectScript = `
 
       const redirectUrl = new URL(window.location.href);
       redirectUrl.pathname = '/ja/';
+      document.documentElement.dataset.localeRedirect = "ja";
       window.location.replace(redirectUrl.href);
     }
   }
