@@ -45,6 +45,7 @@ const initialId = platforms.find(({ storeUrl }) => storeUrl)?.id;
               data-testid={`platform-${id}`}
             >
               <a
+                data-store="picker"
                 href={storeUrl}
                 rel="external"
                 aria-label={copy.labels[id].download}

@@ -35,6 +35,7 @@ const action = platformAction(platform, label.detail, copy.comingSoon);
     action.kind === 'link' ? (
       <a
         class="platform-action"
+        data-store="card"
         href={action.href}
         rel="external"
         aria-label={label.download}

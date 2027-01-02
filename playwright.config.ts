@@ -24,12 +24,12 @@ export default defineConfig({
     },
     {
       name: 'webkit-desktop',
-      testMatch: /webkit-smoke\.spec\.ts/,
+      testMatch: /(?:webkit-smoke|analytics)\.spec\.ts/,
       use: { ...devices['Desktop Safari'] },
     },
     {
       name: 'webkit-iphone',
-      testMatch: /webkit-smoke\.spec\.ts/,
+      testMatch: /(?:webkit-smoke|analytics)\.spec\.ts/,
       use: { ...devices['iPhone 16'] },
     },
   ],

@@ -37,6 +37,8 @@ jobs:
         run: pnpm check && pnpm check:i18n
 
       - name: Build production site
+        env:
+          OWLARIA_GA4_ID: ${{ vars.OWLARIA_GA4_ID }}
         run: pnpm build
 
       - name: Upload Pages artifact

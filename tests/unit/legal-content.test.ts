@@ -1,3 +1,4 @@
+import { analyticsCopy } from '../../src/content/analytics';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -51,8 +52,8 @@ describe('legal public copy', () => {
     const en = documentText(privacyPolicyCopy.en);
     const ja = documentText(privacyPolicyCopy.ja);
 
-    expect(privacyPolicyCopy.en.updatedDate).toBe('September 23, 2026');
-    expect(privacyPolicyCopy.ja.updatedDate).toBe('2026年9月23日');
+    expect(privacyPolicyCopy.en.updatedDate).toBe('January 2, 2027');
+    expect(privacyPolicyCopy.ja.updatedDate).toBe('2027年1月2日');
     expect(en).toContain('preferred browser languages');
     expect(en).not.toContain('country code from the IP address');
     expect(en).toContain('owlaria_locale');
@@ -66,6 +67,38 @@ describe('legal public copy', () => {
       '利用状況分析、広告、プロファイリングまたは追跡には使用しません',
     );
   });
+
+  it.each(['en', 'ja'] as const)(
+    'separates app privacy from regional website analytics in %s',
+    (locale) => {
+      const policy = privacyPolicyCopy[locale];
+      const section = (id: string) =>
+        policy.sections.find((item) => item.id === id)!.blocks;
+      const [app, regional, measurement] = section('analytics').map(blockText);
+      expect(app).toContain(locale === 'en' ? 'reading history' : '読書履歴');
+      expect(regional).toContain('Country.is');
+      expect(regional).toContain(
+        locale === 'en' ? 'before asking' : '許可を求める前',
+      );
+      expect(regional).toContain(
+        locale === 'en' ? 'cannot determine' : '判定できない',
+      );
+      expect(measurement).toContain('GA4');
+      expect(measurement).toContain('App Store');
+      const choices = section('choices').map(blockText).join(' ');
+      expect(choices).toContain(analyticsCopy[locale].settings);
+      expect(choices).toContain(analyticsCopy[locale].decline);
+      const retention = section('retention').map(blockText).join(' ');
+      expect(retention).toContain('GA4');
+      expect(retention).toContain(locale === 'en' ? '14 months' : '14か月');
+      expect(retention).toContain(
+        locale === 'en' ? 'does not reset' : '延長されません',
+      );
+      expect(documentText(policy)).not.toMatch(
+        /neither Owlaria nor the official website|Webアクセス解析、広告SDK/,
+      );
+    },
+  );
 
   it('states the current problem-report retention and private handoff boundaries', () => {
     const en = documentText(privacyPolicyCopy.en);

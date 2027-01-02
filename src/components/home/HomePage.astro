@@ -36,6 +36,7 @@ const { actions, preview } = copy.hero;
       <div class="hero-actions">
         <a
           class="primary-link"
+          data-get="hero"
           href={available ? '#get' : localePath(locale, '/features/')}
         >
           {available ? actions.start : actions.features}

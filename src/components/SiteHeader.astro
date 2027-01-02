@@ -86,7 +86,7 @@ const languagePath = localePath(targetLocale, pathname);
     </nav>
     {
       pathname === '/' && hasStoreLinks && (
-        <a class="header-get" href="#get">
+        <a class="header-get" data-get="header" href="#get">
           {homeCopy[locale].hero.actions.get}
         </a>
       )
